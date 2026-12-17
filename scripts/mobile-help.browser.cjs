@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
-const buildSelector = '.build-info';
+const buildSelector = '.build-details';
 
 
 async function prepareApp(page,width,label){
@@ -35,21 +35,9 @@ async function smoke(page,results,file){
 }
 
 async function auditHeader(page, label) {
-  const badge = page.locator('header #versionBadge');
-  assert.equal(await badge.textContent(), 'v' + require('../app.config.json').version, label + ': current header version');
-  assert.equal(await badge.isVisible(), true, label + ': version visible');
-  const clipped = await badge.evaluate(el => {
-    const r = el.getBoundingClientRect(), problems = [];
-    if (r.width <= 0 || r.height <= 0 || r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1) problems.push('outside viewport');
-    if (el.scrollWidth > el.clientWidth + 1) problems.push('version text clipped');
-    for (let p = el.parentElement; p; p = p.parentElement) {
-      const s = getComputedStyle(p), b = p.getBoundingClientRect();
-      if (/hidden|clip|auto|scroll/.test(s.overflowX) && (r.left < b.left - 1 || r.right > b.right + 1)) problems.push('ancestor clips x: ' + p.className);
-      if (/hidden|clip|auto|scroll/.test(s.overflowY) && (r.top < b.top - 1 || r.bottom > b.bottom + 1)) problems.push('ancestor clips y: ' + p.className);
-    }
-    return problems;
-  });
-  assert.deepEqual(clipped, [], label + ': complete header version remains readable');
+  const header = page.locator('header');
+  assert.equal(await header.locator('#versionBadge,.version-badge').count(), 0, label + ': no version in header');
+  assert.equal(await header.locator('h1').innerText(), 'Same Spot Diff', label + ': app title');
   const help = page.locator('#helpButton svg');
   assert.equal(await help.isVisible(), true, label + ': Help icon visible');
   assert.ok(await help.evaluate(svg => {
@@ -65,12 +53,12 @@ async function auditHeader(page, label) {
 async function main() {
   const results = path.resolve(__dirname, '..', 'test-results', 'mobile-help');
   fs.mkdirSync(results, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.SAME_SPOT_CHROMIUM_EXECUTABLE ? { executablePath:process.env.SAME_SPOT_CHROMIUM_EXECUTABLE } : {});
   try {
     for (const file of ['dist/index.html', 'dist/index.self-extract.html', 'same-spot-diff.html']) {
       for (const language of ['ja', 'en']) {
         for (const [width, height] of [[1360, 900], [601, 568], [600, 568], [360, 640], [390,844], [320, 568], [393, 252]]) {
-          const context = await browser.newContext({ viewport: { width, height }, locale: language, reducedMotion: 'reduce' });
+          const context = await browser.newContext({ viewport: { width, height }, hasTouch: width<=600, locale: language, reducedMotion: 'reduce' });
           const page = await context.newPage();
           const errors = [], requests = [];
           page.on('pageerror', error => errors.push(error.message));
@@ -93,8 +81,9 @@ async function main() {
               return box.left >= 0 && box.right <= innerWidth && el.scrollWidth <= el.clientWidth + 1
                 && [...range.getClientRects()].every(rect => rect.left >= box.left - 1 && rect.right <= box.right + 1);
             }), label + ': desktop badge text fits');
-            const hero = page.locator('#heroTitle');
-            assert.equal(await hero.innerText(), language === 'ja' ? '2枚の写真を比較' : 'Compare two photos', label + ': task-first title');
+            assert.equal(await page.locator('h1').count(),1,label+': unique page heading');
+            assert.equal(await page.locator('[data-i18n="dropHint"]').first().isVisible(),width>600,label+': desktop drop hint');
+            if(width<=600)assert.equal(await page.locator('.file-fallback-button:visible').count(),2,label+': keep both phone file pickers');
             // The header app name, not the hero/section copy, must stay optically
             // identical when switching Japanese and English on a phone.
             const titleMetrics = async () => page.evaluate(() => {
@@ -143,7 +132,7 @@ async function main() {
 
             await auditHeader(page, label);
         if (file === 'dist/index.html' && [320,360,390,1360].includes(width)) await page.screenshot({path:path.join(results, `${language}-${width}-main.png`)});
-        await page.locator('#helpButton').click();
+        if(width<=600) await page.locator('#helpButton').tap(); else await page.locator('#helpButton').click();
         const visibleHelpText = await page.locator('#helpDialog').innerText();
         assert.doesNotMatch(visibleHelpText, /(?:EN\s*\/\s*JA|JA\s*[\/／]\s*EN|ヘッダーのEN|Use EN in the header)/, label + ': redundant language instructions removed');
 
@@ -153,9 +142,12 @@ async function main() {
             assert.equal(await page.locator(buildSelector).isVisible(), true, label);
             for (const id of ['buildMeta']) assert.equal(await page.locator('#' + id).count(), 1, label);
 
-            assert.match(await page.locator('#buildMeta').innerText(), /v[0-9].*\d{4}/, label + ': populated version and timestamp');
+            await page.locator('.build-details > summary').click();
+            assert.match(await page.locator('#buildMeta').innerText(), /^\d{4}-\d{2}-\d{2}T.*Z$/,label+': actual UTC timestamp');
+            assert.equal(await page.locator('#buildVersion').innerText(),'v'+require('../app.config.json').version,label+': build version');
+            assert.equal(await page.locator('#footerVersion').textContent(),await page.locator('#buildVersion').innerText(),label+': footer version matches Help');
             await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
-            const finalItem = page.locator('#buildMeta');
+            const finalItem = page.locator('.build-details > .license-details').last().locator('summary');
             const finalBox = await finalItem.boundingBox(), bodyBox = await body.boundingBox();
             console.log('GEOMETRY ' + label + ' ' + JSON.stringify({ finalBox, bodyBox, viewportHeight: height }));
             assert.ok(finalBox && bodyBox && finalBox.y >= 0 && finalBox.y + finalBox.height <= height && finalBox.y >= bodyBox.y - 1 && finalBox.y + finalBox.height <= bodyBox.y + bodyBox.height + 1, label + ': final Help item reachable');
@@ -177,10 +169,10 @@ async function main() {
             assert.equal(await page.evaluate(() => scrollY), beforeScroll, label + ': background locked');
             await page.keyboard.press('Escape');
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': Escape');
-            await page.locator('#helpButton').click();
+            if(width<=600) await page.locator('#helpButton').tap(); else await page.locator('#helpButton').click();
             await page.locator('#closeHelpButton').click();
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': reopen and Close');
-            await page.locator('#helpButton').click();
+            if(width<=600) await page.locator('#helpButton').tap(); else await page.locator('#helpButton').click();
             await page.mouse.click(2, 1);
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': backdrop');
             if(language==='ja' && width===360) await smoke(page,results,file);

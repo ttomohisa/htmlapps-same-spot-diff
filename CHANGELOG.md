@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.8
+
+- Simplify photo selection on small screens. Move version and build details into Help, with a compact desktop footer.
+
 ## 1.0.7 - 2026-11-13
 
 - Fix OpenCV WebAssembly initialization in self-extracting HTML while retaining the no-network CSP.

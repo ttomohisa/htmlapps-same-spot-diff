@@ -8,7 +8,7 @@
 
 A privacy-focused, single-HTML app for comparing Before / After photos even when they were not taken from exactly the same camera position.
 
-Same Spot Diff automatically aligns the two photos first, then highlights the places that actually changed. The selected photos and comparison results stay on your device.
+Same Spot Diff aligns the photos and marks detected differences in red. Shadows and reflections can show up as changes. The selected photos and comparison results stay on your device.
 
 ## 🚀 Live demo
 
@@ -16,7 +16,9 @@ Same Spot Diff automatically aligns the two photos first, then highlights the pl
 
 GitHub Pages delivers the initial HTML. After it loads, image alignment, difference detection, zooming, ignored-area masking, Blink view, slider comparison, and PNG export are processed locally in your browser. The photos you select are not uploaded by the app.
 
-![Same Spot Diff English interface comparing synthetic Before and After images with two changed regions](assets/screenshot-en.png)
+![Same Spot Diff English interface highlighting differences between two synthetic photos of a workshop shelf](assets/screenshot-en.png)
+
+Open **? → App information** for the version, license and UTC build time. On phones, tap **Add Before** or **Add After**. **Choose from files** opens the file picker instead.
 
 ## Features
 

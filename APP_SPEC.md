@@ -150,6 +150,8 @@ Opening modal Help locks background page scrolling. Its existing scrollable body
 ## Shared mobile footer and Help metadata
 
 - Hide only the informational page footer at the existing 600px mobile-workflow breakpoint; preserve functional actions and navigation.
-- Keep the existing metadata block, IDs and population intact as the final Help scroll-body item, available on desktop and mobile.
+- Use the app name as the sole h1, without a header version badge or second hero title. Keep one sentence above the photo pickers.
+- End Help with expandable App information on desktop and mobile: the app version, MIT license, OpenCV notice, and UTC timestamp from the build manifest. The desktop footer shows the version, license and source repository.
+- On phones, keep both photo and file pickers and the After camera guide, but omit desktop drop instructions.
 - The Japanese local-processing badge uses the English equivalent `Fully local processing`; detailed image privacy statements remain unchanged.
 - Within Help only, retain the header height and let the body shrink into the remaining bounded dialog height, so final metadata stays reachable. Other dialogs keep their existing layout.

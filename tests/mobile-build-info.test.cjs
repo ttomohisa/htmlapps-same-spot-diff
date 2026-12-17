@@ -1,14 +1,11 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../src/index.template.html'),'utf8');
-const originalBuild="<div class=\"build-info\"><span data-i18n=\"runtimeInfo\">比較機能は最初に使うときだけ端末内で準備します。</span> <span id=\"buildMeta\"></span></div>";
-test('existing metadata block is unique and the final Help scroll-body child',()=>{
- const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];assert.doesNotMatch(main,/id="buildMeta"/);
+test('Help ends with accessible app details; the sole page title is the brand',()=>{
+ const header=html.match(/<header[^>]*>([\s\S]*?)<\/header>/)[1];assert.doesNotMatch(header,/versionBadge|version-badge/);assert.match(header,/<h1[^>]*>[^]*?id="brandName"/);assert.equal((html.match(/<h1\b/g)||[]).length,1);
  const help=html.match(/<dialog id="helpDialog"[^>]*>([\s\S]*?)<\/dialog>/)[1];
- const start=help.search(/<div class="dialog-body"[^>]*>/);let depth=0,end=-1;
- for(const m of help.slice(start).matchAll(/<div\b[^>]*>|<\/div>/g)){depth+=m[0].startsWith('</')?-1:1;if(depth===0){end=start+m.index;break;}}
- assert.ok(end>start);const body=help.slice(start,end);assert.ok(body.includes(originalBuild));
- assert.match(body.slice(body.indexOf(originalBuild)+originalBuild.length),/^\s*(?:<!--[^]*?-->\s*)?$/);
- for(const id of ["buildMeta"])assert.equal((html.match(new RegExp(`id="${id}"`,'g'))||[]).length,1);
+ assert.match(help,/<details class="build-details">[^]*?class="about-icon"[^]*?id="buildVersion"[^]*?MIT License[^]*?id="buildMeta"[^]*?OpenCV[^]*?<\/details>\s*(?:<!--[^]*?-->\s*)?<\/div>\s*$/);
+ for(const id of ['buildMeta','buildVersion','footerVersion'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
+ assert.match(html.match(/<footer>[^]*?<\/footer>/)[0],/MIT License[^]*?github.com\/ttomohisa\/htmlapps-same-spot-diff/);
 });
 test('only the informational page footer is hidden at the existing mobile breakpoint',()=>{
  const css=html.match(/<style>([\s\S]*?)<\/style>/)[1];const start=css.search(/@media\s*\(max-width:\s*600px\)\s*\{/);assert.ok(start>=0);
