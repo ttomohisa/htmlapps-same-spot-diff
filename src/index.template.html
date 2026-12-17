@@ -192,9 +192,9 @@
     .view-button { min-height: 34px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--muted); font-size: 10px; font-weight: 750; cursor: pointer; }
     .view-button[aria-pressed="true"] { border-color: color-mix(in srgb, var(--accent) 42%, var(--line)); background: var(--accent-soft); color: var(--accent); }
     .view-note { color: var(--muted); font-size: 10px; }
-    .result-stage { position: relative; overflow: hidden; min-height: 320px; border: 1px solid var(--line); border-radius: 13px; background: #e6e6e2; touch-action: none; }
+    .result-stage { position: relative; overflow: hidden; min-height: 0; border: 0; border-radius: 7px; background: #e6e6e2; touch-action: none; }
     .result-stage-content { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; will-change: transform; }
-    #resultCanvas { display: block; width: 100%; height: 100%; background: #ddd; }
+
     .overlay-control { display: none; align-items: center; gap: 8px; margin-top: 9px; padding: 9px 10px; border-radius: 10px; background: var(--surface-muted); }
     .overlay-control.show { display: flex; }
     .overlay-control label { flex: 0 0 auto; color: var(--muted); font-size: 10px; font-weight: 700; }
@@ -281,7 +281,6 @@
       .view-toolbar { align-items: stretch; flex-direction: column; }
       .segmented { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .view-button { padding-inline: 4px; }
-      #resultCanvas { max-height: 62vh; }
       .export-row { align-items: stretch; flex-direction: column; }
       .export-field { width: 100%; }
       .export-row > .button { width: 100%; }
@@ -347,9 +346,6 @@
     .mini-button:hover:not(:disabled) { background: var(--surface-hover); }
     .mini-button.active { border-color: color-mix(in srgb, var(--accent) 48%, var(--line)); background: var(--accent-soft); color: var(--accent); }
     .zoom-badge { min-width: 48px; display: inline-grid; place-items: center; padding: 0 8px; border-radius: 999px; background: var(--surface-muted); color: var(--muted); font-size: 10px; font-weight: 800; }
-    .slider-control.show, .blink-control.show { display: grid; }
-    .slider-control, .blink-control { display: none; align-items: center; gap: 8px; margin-top: 9px; padding: 9px 10px; border-radius: 10px; background: var(--surface-muted); }
-    .slider-control { grid-template-columns: auto minmax(120px, 1fr) auto auto; }
     .blink-control { grid-template-columns: 1fr auto auto; }
     .control-hint { color: var(--muted); font-size: 9px; font-weight: 700; }
     .control-value { min-width: 34px; color: var(--accent); font-size: 10px; font-weight: 800; text-align: right; }
@@ -423,8 +419,7 @@
       .result-view-picker { padding: 10px; }
       .view-picker-title { display: grid; gap: 1px; }
       .view-choice-grid { grid-template-columns: 1fr; }
-      .slider-control.show { grid-template-columns: auto minmax(90px, 1fr) auto; }
-      .control-value { grid-column: 1 / -1; justify-self: center; }
+        .control-value { grid-column: 1 / -1; justify-self: center; }
       .blink-control.show { grid-template-columns: 1fr; }
       .stage-toolbar { align-items: stretch; flex-direction: column; }
       .stage-toolbar-actions { width: 100%; justify-content: stretch; }
@@ -438,7 +433,6 @@
       .source-view-options { grid-template-columns: 1fr; }
       .overlay-control.show { grid-template-columns: auto minmax(90px, 1fr) auto; }
       .overlay-percent { grid-column: 1 / -1; justify-self: center; }
-      #resultCanvas { max-height: 58vh; }
       .technical-grid { grid-template-columns: 1fr 1fr; }
       .tuning-card { padding-bottom: 12px; }
     }
@@ -500,6 +494,56 @@
     .footer-link:hover { text-decoration:underline; }
     .footer-link:focus-visible { outline:3px solid var(--accent);outline-offset:3px; }
     .footer-link svg { width:15px;height:15px; }
+
+    .result-card { padding:clamp(12px,2vw,18px); }
+    .result-overview { gap:0; margin-bottom:10px; border-block:1px solid var(--line); }
+    .overview-item { border:0; border-radius:0; background:transparent; padding:8px 6px; }
+    .overview-item+.overview-item { border-inline-start:1px solid var(--line); }
+    .result-summary-primary { display:none; }
+    .result-view-picker { background:transparent; border:0; padding:0; margin:0 0 8px; }
+    .view-choice-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
+    .view-choice { padding:5px 4px; min-height:44px; gap:4px; justify-content:center; text-align:center; border:0; border-radius:6px; background:transparent; }
+    .view-choice-icon,.view-choice[aria-pressed=true] .view-choice-icon { width:21px; height:21px; background:none; border-radius:0; }
+    .view-choice-icon svg { width:17px;height:17px; }
+    .view-choice-copy strong { font-size:12px; }
+    .source-view-details { border:0; margin-top:2px; background:transparent; }
+    .source-view-details > summary { min-height:38px; padding:5px 0; }
+    .result-stage { margin-inline:auto; max-width:100%; }
+    .result-stage #resultCanvas { display:block; width:auto; height:auto; max-width:none; background:transparent; }
+    .split-handle[hidden], .stage-labels[hidden], .manual-start[hidden], .keep-ignore[hidden], #manualOverlay[hidden], #viewExplainer[hidden] { display:none; }
+    .split-handle { position:absolute; inset-block:0; width:44px; z-index:2; cursor:ew-resize; display:grid; place-items:center; touch-action:none; }
+    .split-handle span { display:grid; place-items:center; width:28px; height:28px; border:2px solid white; border-radius:50%; background:#222b; color:white; font-size:16px; font-weight:700; }
+    .split-handle:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; }
+    .split-handle.offscreen { pointer-events:none; }
+    .split-handle.offscreen:not(:focus-visible) span { opacity:0; }
+    .stage-labels { position:absolute; inset:8px 8px auto; display:flex; justify-content:space-between; align-items:flex-start; pointer-events:none; z-index:1; }
+    .stage-labels span:not(:empty) { background:#222c; color:white; border-radius:3px; padding:2px 6px; font:bold 12px/1.4 system-ui,sans-serif; }
+    .result-tools { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 8px; margin-top:4px; border-bottom:1px solid var(--line); }
+    .stage-toolbar,.region-navigation { margin:0; padding:0; border:0; background:transparent; min-height:44px; width:auto; }
+    .stage-toolbar-actions { gap:3px; }
+    .result-tools .mini-button { min-height:44px; min-width:36px; padding:3px 5px; border:0; background:transparent; border-radius:4px; }
+    .result-tools .mini-button:hover:not(:disabled) { background:var(--accent-soft); }
+    .region-position { font-size:11px; min-width:0; }
+    .keep-ignore { display:flex; align-items:center; gap:6px; padding:6px 12px; min-height:44px; color:var(--text); font-size:12px; }
+    .keep-ignore input { accent-color:var(--accent); }
+    .manual-start { margin-top:8px; }
+    #manualDialog[open] { display:flex; flex-direction:column; }
+    #manualDialog .dialog-header { flex:none; }
+    #manualDialog .dialog-body { min-height:0; flex:1 1 auto; }
+    .manual-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .manual-grid h3 { border:0; padding:0; margin:0 0 5px; }
+    .manual-grid canvas,#manualOverlay { display:block; width:100%; height:auto; margin-inline:auto; border-radius:4px; }
+    .manual-grid canvas { cursor:crosshair; touch-action:manipulation; }
+    .manual-actions { display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; }
+    #manualStatus { min-height:1.7em; }
+    @media(max-width:700px) {
+      .view-choice { flex-direction:column; gap:2px; min-height:44px; }
+      .view-choice-copy strong { font-size:11px; }
+    }
+    @media(max-width:600px) {
+      .mobile-item.primary:not(:disabled):not(.is-active) { background:transparent; color:var(--accent); }
+    }
+
   </style>
 </head>
 <body>
@@ -595,6 +639,7 @@
             <div class="source-detail" id="compareDetail">—</div>
             <div class="source-actions"><button class="button" type="button" data-replace="compare" data-i18n="replace">変更</button><button class="button ghost danger-text" type="button" data-remove="compare" data-i18n="remove">外す</button></div>
           </div>
+          <label class="keep-ignore" id="keepIgnoresRow" hidden><input id="keepIgnores" type="checkbox"><span data-i18n="keepIgnores">無視する範囲を次のAfterにも使う</span></label>
           <div class="after-guide-row">
             <button class="camera-guide-button" id="openCameraGuideButton" type="button" disabled>
               <span class="camera-guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="4"/></svg></span>
@@ -614,11 +659,12 @@
         <button class="button primary" id="compareButton" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h9v9H5zM10 11h9v9h-9z"/><path d="m15.5 6.5 3 3M18.5 6.5l-3 3"/></svg><span data-i18n="runCompare">2枚を比較する</span></button>
       </div>
       <div class="error-box" id="errorBox" role="alert"></div>
+      <button class="button manual-start" type="button" id="manualStart" hidden data-i18n="manualStart">位置を手動で合わせる</button>
     </section>
 
     <section class="section-card result-card" id="resultSection" aria-labelledby="resultTitle">
       <div class="section-head result-head">
-        <div><h2 id="resultTitle" data-i18n="resultTitle">2. 変化を確認</h2><p data-i18n="resultHelp">まずは「変化を見る」で結果を確認します。必要なときだけ写真のズレや元画像を確認できます。</p></div>
+        <div><h2 id="resultTitle" data-i18n="resultTitle">2. 変化を確認</h2></div>
       </div>
       <div class="result-empty" id="resultEmpty">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11v14H4zM9 2h11v14h-5"/><path d="m7 14 3-3 2 2"/></svg><strong data-i18n="noResultTitle">比較すると結果がここに表示されます</strong><span class="compare-instruction-desktop" data-i18n="noResultBodyDesktop">Before / Afterを追加して「2枚を比較する」を押してください。</span><span class="compare-instruction-mobile" data-i18n="noResultBodyMobile">Before / Afterを追加したら「2枚を比較する」をタップしてください。</span></div>
@@ -633,49 +679,54 @@
         <p class="result-summary result-summary-primary" id="resultSummary"></p>
 
         <div class="result-view-picker">
-          <div class="view-picker-title"><strong data-i18n="viewQuestion">何を確認しますか？</strong><span data-i18n="viewQuestionHelp">普段は「変化を見る」だけでOKです</span></div>
+
           <div class="view-choice-grid" role="group" data-i18n-aria-label="viewMode">
             <button class="view-choice" type="button" data-view="diff" aria-pressed="true">
               <span class="view-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v14H4zM9 2h11v14h-5"/><path d="m7 15 3-3 2 2 3-4"/></svg></span>
-              <span class="view-choice-copy"><strong data-i18n="viewDiffTitle">変化を見る</strong><small data-i18n="viewDiffDesc">変わった場所を赤く強調します</small></span>
+              <span class="view-choice-copy"><strong data-i18n="viewDiffTitle">変化を見る</strong></span>
             </button>
             <button class="view-choice" type="button" data-view="overlay" aria-pressed="false">
               <span class="view-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="11" height="14" rx="2"/><rect x="9" y="2" width="11" height="14" rx="2"/></svg></span>
-              <span class="view-choice-copy"><strong data-i18n="viewOverlayTitle">ズレを確認</strong><small data-i18n="viewOverlayDesc">2枚を重ねてズレが残っていないか見ます</small></span>
+              <span class="view-choice-copy"><strong data-i18n="viewOverlayTitle">ズレを確認</strong></span>
             </button>
             <button class="view-choice" type="button" data-view="slider" aria-pressed="false">
               <span class="view-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M4 7h5v10H4zM15 7h5v10h-5z"/></svg></span>
-              <span class="view-choice-copy"><strong data-i18n="viewSliderTitle">スライダーで見る</strong><small data-i18n="viewSliderDesc">指で動かしてBefore / Afterを見比べます</small></span>
+              <span class="view-choice-copy"><strong data-i18n="viewSliderTitle">境界で比較</strong></span>
             </button>
             <button class="view-choice" type="button" data-view="blink" aria-pressed="false">
               <span class="view-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></span>
-              <span class="view-choice-copy"><strong data-i18n="viewBlinkTitle">交互に見る</strong><small data-i18n="viewBlinkDesc">Before / Afterを交互に切り替えて変化を見ます</small></span>
+              <span class="view-choice-copy"><strong data-i18n="viewBlinkTitle">交互に見る</strong></span>
             </button>
           </div>
           <details class="source-view-details" id="sourceViewDetails">
-            <summary><span><strong data-i18n="sourceViewsTitle">元画像を個別に見る</strong><small data-i18n="sourceViewsHint">ズレ補正を詳しく確認したいとき</small></span></summary>
+            <summary><span><strong data-i18n="sourceViewsTitle">元画像を個別に見る</strong></span></summary>
             <div class="source-view-options">
-              <button class="view-button secondary-view" type="button" data-view="reference" aria-pressed="false"><strong data-i18n="viewReference">Before（基準画像）</strong><span data-i18n="viewReferenceDesc">元の基準画像だけ表示</span></button>
-              <button class="view-button secondary-view" type="button" data-view="aligned" aria-pressed="false"><strong data-i18n="viewAligned">After（ズレ補正後）</strong><span data-i18n="viewAlignedDesc">Beforeに合わせて補正したAfterだけ表示</span></button>
+              <button class="view-button secondary-view" type="button" data-view="reference" aria-pressed="false"><strong data-i18n="viewReference">Before（基準画像）</strong></button>
+              <button class="view-button secondary-view" type="button" data-view="aligned" aria-pressed="false"><strong data-i18n="viewAligned">After（ズレ補正後）</strong></button>
             </div>
           </details>
         </div>
 
-        <p class="view-explainer" id="viewExplainer" aria-live="polite"></p>
-        <div class="result-stage" id="resultStage"><div class="result-stage-content" id="resultStageContent"><canvas id="resultCanvas"></canvas></div></div>
+        <div class="result-stage" id="resultStage">
+          <div class="result-stage-content" id="resultStageContent"><canvas id="resultCanvas"></canvas></div>
+          <div class="split-handle" id="splitHandle" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="境界位置" data-i18n-aria-label="sliderBalance" hidden><span aria-hidden="true">‹ ›</span></div>
+          <div class="stage-labels" id="stageLabels" aria-hidden="true" hidden><span id="stageLeft"></span><span id="stageRight"></span></div>
+        </div>
+        <div class="result-tools">
         <div class="stage-toolbar">
-          <div class="stage-toolbar-copy"><strong data-i18n="zoomPanTitle">拡大して確認</strong><span class="zoom-help-mobile" data-i18n="zoomPanHelpMobile">ピンチで拡大、ドラッグで移動できます</span></div>
+
           <div class="stage-toolbar-actions">
-            <button class="mini-button" id="zoomOutButton" type="button" aria-label="Zoom out">−</button>
+            <button class="mini-button" id="zoomOutButton" type="button" data-i18n-aria-label="zoomOut" aria-label="縮小">−</button>
             <span class="zoom-badge" id="stageZoomValue">100%</span>
-            <button class="mini-button" id="zoomInButton" type="button" aria-label="Zoom in">＋</button>
-            <button class="mini-button" id="fitViewButton" type="button" data-i18n="zoomReset">表示を戻す</button>
+            <button class="mini-button" id="zoomInButton" type="button" data-i18n-aria-label="zoomIn" aria-label="拡大">＋</button>
+            <button class="mini-button" id="fitViewButton" type="button" data-i18n="zoomReset">全体</button>
           </div>
         </div>
         <div class="region-navigation" id="regionNavigation" role="group" data-i18n-aria-label="regionNavigation" aria-label="変化した場所を順に確認">
-          <button class="mini-button" id="previousRegionButton" type="button" data-i18n="previousRegion" disabled>前の変化</button>
+          <button class="mini-button" id="previousRegionButton" type="button" data-i18n-aria-label="previousRegion" data-i18n-title="previousRegion" disabled>‹</button>
           <span class="region-position" id="regionPosition" aria-live="polite" aria-atomic="true">変化した場所はありません</span>
-          <button class="mini-button" id="nextRegionButton" type="button" data-i18n="nextRegion" disabled>次の変化</button>
+          <button class="mini-button" id="nextRegionButton" type="button" data-i18n-aria-label="nextRegion" data-i18n-title="nextRegion" disabled>›</button>
+        </div>
         </div>
         <p class="stage-mode-hint" id="stageModeHint" aria-live="polite"></p>
         <div class="overlay-control" id="overlayControl">
@@ -685,13 +736,7 @@
           <span class="overlay-side-label" data-i18n="overlayAfter">After</span>
           <span class="overlay-percent" id="overlayValue">50%</span>
         </div>
-        <div class="slider-control" id="sliderControl">
-          <span class="overlay-side-label" data-i18n="sliderLeft">After</span>
-          <label class="sr-only" for="sliderRange" data-i18n="sliderBalance">境界位置</label>
-          <input id="sliderRange" type="range" min="0" max="100" value="50">
-          <span class="overlay-side-label" data-i18n="sliderRight">Before</span>
-          <span class="control-value" id="sliderValue">50%</span>
-        </div>
+
         <div class="blink-control" id="blinkControl">
           <div class="control-hint" data-i18n="blinkSpeed">切り替え速度</div>
           <select class="blink-select" id="blinkSpeedSelect">
@@ -775,7 +820,7 @@
   <div class="app-toast" id="appToast" role="status" aria-live="polite" data-tone="default"><div class="app-toast-message" id="appToastMessage"></div><button class="app-toast-action" id="appToastAction" type="button" hidden></button></div>
 
   <nav class="mobile-bar" id="mobileBar" aria-label="Mobile actions">
-    <button class="mobile-item is-active" type="button" data-target="sourceSection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m5 17 4-4 3 3 2-2 5 3"/></svg><span data-i18n="mobileImages">画像</span></button>
+    <button class="mobile-item is-active" aria-current="true" type="button" data-target="sourceSection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m5 17 4-4 3 3 2-2 5 3"/></svg><span data-i18n="mobileImages">画像</span></button>
     <button class="mobile-item primary" id="mobileCompare" type="button" disabled data-action="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h9v9H5zM10 11h9v9h-9z"/></svg><span data-i18n="mobileCompare">比較</span></button>
     <button class="mobile-item" type="button" data-target="resultSection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11v14H4zM9 2h11v14h-5"/><path d="M7 14h5"/></svg><span data-i18n="mobileResult">結果</span></button>
     <button class="mobile-item" id="mobileSave" type="button" disabled data-action="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12l2 2v14H5z"/><path d="M8 4v6h8V4M8 16h8"/></svg><span data-i18n="mobileSave">保存</span></button>
@@ -797,6 +842,21 @@
       </div>
       <div class="camera-guide-actions"><button class="button" id="cancelCameraGuideButton" type="button" data-i18n="cancel">キャンセル</button><button class="button primary camera-capture-button" id="captureCameraGuideButton" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="cameraGuideCapture">撮影してAfterに使う</span></button></div>
       <p class="camera-guide-note" data-i18n="cameraGuidePrivacy">カメラ映像と撮影した写真は端末内だけで扱います。カメラの利用にはブラウザーの許可が必要です。</p>
+    </div>
+  </dialog>
+
+  <dialog id="manualDialog" class="manual-dialog" aria-labelledby="manualTitle">
+    <div class="dialog-header"><h2 id="manualTitle" data-i18n="manualStart">位置を手動で合わせる</h2><button class="dialog-close" id="manualClose" type="button" aria-label="閉じる" data-i18n-aria-label="close">×</button></div>
+    <div class="dialog-body">
+      <p data-i18n="manualInstructions">両方に写っている角や目印を同じ順番で4つ選びます。写真の四隅に近い、離れた点が向いています。</p>
+      <div class="manual-grid">
+        <div><h3>Before</h3><canvas id="manualBefore" tabindex="0" role="button" aria-label="Beforeの位置を指定" data-i18n-aria-label="manualBefore" aria-describedby="manualKeys"></canvas></div>
+        <div><h3>After</h3><canvas id="manualAfter" tabindex="0" role="button" aria-label="Afterの位置を指定" data-i18n-aria-label="manualAfter" aria-describedby="manualKeys"></canvas></div>
+      </div>
+      <p class="sr-only" id="manualKeys" data-i18n="manualKeys">矢印キーで照準を動かし、Enterで点を選びます。</p>
+      <div class="manual-actions"><button class="button ghost" id="manualUndo" type="button" data-i18n="manualUndo">1組戻す</button><button class="button" id="manualPreview" type="button" data-i18n="manualPreview">重ね合わせを確認</button><button class="button primary" id="manualApply" type="button" data-i18n="manualApply">この位置で比較</button></div>
+      <p id="manualStatus" role="status" aria-live="polite"></p>
+      <canvas id="manualOverlay" hidden></canvas>
     </div>
   </dialog>
 
@@ -895,6 +955,7 @@ SOFTWARE.</pre></details>
 
       const translations = {
         ja: {
+          manualStart: "位置を手動で合わせる", manualInstructions: "両方に写っている角や目印を同じ順番で4つ選びます。離れた点を選んでください。", manualBefore: "Beforeの位置を指定", manualAfter: "Afterの位置を指定", manualKeys: "矢印キーで照準を動かし、Enterで点を選びます。Shiftで大きく移動します。", manualUndo: "1組戻す", manualPreview: "重ね合わせを確認", manualApply: "この位置で比較", manualNext: "{n}つ目を{side}で選択", manualCheck: "位置を重ねて確認してください。問題なければ比較できます。", manualInvalid: "点が近すぎるか、並び方が違います。同じ目印を同じ順番で選び直してください。", manualReady: "4組の点を選びました。重ね合わせを確認してください。", qualityManual: "手動", keepIgnores: "無視する範囲を次のAfterにも使う", zoomIn: "拡大", zoomOut: "縮小",
           buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時（UTC）', licenseTextTitle: 'MITライセンス全文', thirdPartyTitle: '使用ライブラリ',
           brandMeta: '写真の位置合わせ・差分比較', helpTitle: '使い方と注意事項', close: '閉じる', lead: '同じ場所の写真を重ね、違いを赤く表示します。', localBadge: '完全ローカル処理',
           sourceTitle: '1. 写真を選ぶ', referenceTitle: 'Before（基準）', compareTitle: 'After（比較）', addReference: 'Beforeを追加', fileFallback: 'ファイルから選択', addCompare: 'Afterを追加', dropHint: 'または写真をドロップ', replace: '変更', remove: '外す', swap: 'Before / Afterを入れ替え', runCompare: '2枚を比較する',
@@ -904,9 +965,10 @@ SOFTWARE.</pre></details>
           phaseEmptyTitle: '画像を2枚追加してください', phaseEmptyDetail: 'JPEG / PNG / WebP・1枚40MBまで', phaseReadyTitle: '2枚そろいました', phaseReadyDetailDesktop: '「2枚を比較する」で変化を確認できます', phaseReadyDetailMobile: '「2枚を比較する」で変化を確認できます', phaseDecodingTitle: '画像を読み込み中', phaseDecodingDetail: '読み込みが終わるまで比較できません', phaseLoadingTitle: '比較の準備中', phaseLoadingDetail: '必要な比較機能を端末内で準備しています', phaseProcessingTitle: '写真のズレを合わせて比較中', phaseProcessingDetail: '2枚の写真で共通する目印を探しています。大きな写真では少し時間がかかります。', phaseDiffTitle: '結果を更新中', phaseDiffDetail: '写真のズレ補正はそのまま、変化の表示だけ更新しています', phaseResultTitle: '比較が完了しました', phaseErrorTitle: '比較できませんでした',
           qualityHigh: '良好', qualityMedium: '普通', qualityLow: '低め', resultSummary: '写真のズレを補正しました。比較できる範囲の{changed}%に変化が見つかりました。', noChangeSummary: '写真のズレは補正できました。現在の設定では、目立つ変化は見つかりませんでした。',
           fileTooLarge: '画像は1枚40MBまでです。', unsupportedImage: 'JPEG / PNG / WebP画像を選んでください。', decodeFailed: '画像を読み込めませんでした。別の画像で試してください。', runtimeMissing: '比較機能を準備できませんでした。ページを再読み込みしてください。改善しない場合はアプリを再ビルドしてください。', notEnoughFeatures: '2枚の写真で共通する目印が十分に見つかりませんでした。模様や輪郭がもう少し写った、近い構図の写真で試してください。', homographyFailed: '写真のズレをうまく合わせられませんでした。2枚の撮影位置や構図が離れすぎている可能性があります。', overlapTooSmall: '2枚で重なる範囲が小さすぎます。より近い構図の写真で試してください。', genericError: '処理中にエラーが発生しました。', sourceChanged: '画像を変更したため、以前の比較結果をクリアしました。', settingsUpdated: '設定を反映しました。', saved: 'PNGを保存しました。', compareComplete: '比較が完了しました。', swapped: '基準画像と比較画像を入れ替えました。',
-          helpBasicsTitle: '基本操作', helpStep1: 'Beforeに元の写真、Afterに比較したい写真を選びます。Afterは「Beforeに合わせて撮影」でも追加できます。', helpStep2: '「2枚を比較する」を押すと、位置がそろい、違いが赤く表示されます。', helpStep3: '影などが目立つときは「結果を調整」を開きます。時計など判定から外したい部分は「無視する範囲」で囲みます。', helpStep4: '「次の変化」で大きな違いから順に確認できます。拡大や移動は保存するPNGに影響しません。', helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '画像と比較結果はこの端末内だけで処理されます。このアプリから画像をアップロードせず、比較に必要な機能も実行時に外部から読み込みません。', helpLimitsTitle: 'うまくズレを合わせにくい写真', helpLimit1: '撮影位置が大きく異なり、手前と奥の物でズレ方が大きく違う写真', helpLimit2: '無地の壁など、対応付けられる模様や角がほとんどない写真', helpLimit3: '大部分が別の物で隠れている、または構図が大きく変わった写真', helpLimit4: '強い影、照明、反射の変化は「物の変化」として検出される場合があります。', helpNotesTitle: '注意事項', helpNoteResolution: '動作を安定させるため、写真は選んだ「写真の細かさ」に合わせて縮小して比較します。保存画像も同じ大きさです。', helpNoteDecision: '自動で見つけた変化は確認の補助です。工事・品質検査など重要な判定では元画像も確認してください。', helpNoteReplacement: '40MB以下の対応画像を選び直すと、古い結果と無視範囲はすぐ消えます。読み込み中は比較・保存できません。読み込みに失敗した場合は元画像が残りますが、再比較が必要です。キャンセルや形式・サイズの不適合では結果は残ります。', helpNoteMemory: '大きな写真は端末のメモリを多く使います。スマホで不安定な場合は「写真の細かさ」を「軽め」にしてください。', helpOffline: 'GitHub Pages版も、ページ読み込み後の比較処理は端末内だけで行います。完全オフラインではdist/index.htmlを直接開けます。', viewSliderTitle: 'スライダーで見る', viewSliderDesc: '指で動かしてBefore / Afterを見比べます', viewBlinkTitle: '交互に見る', viewBlinkDesc: 'Before / Afterを交互に切り替えて変化を見ます', viewHintSlider: '境界線を動かしながら、BeforeとAfterを左右で見比べます。', viewHintBlink: 'BeforeとAfterを交互に表示しています。変わった場所を目で追いたいときに便利です。', sliderBalance: '境界位置', sliderLeft: 'After', sliderRight: 'Before', blinkSpeed: '切り替え速度', blinkSpeedSlow: 'ゆっくり', blinkSpeedNormal: '標準', blinkSpeedFast: '速め', blinkPause: '一時停止', blinkResume: '再開', zoomPanTitle: '拡大して確認', zoomPanHelp: 'ピンチで拡大、ドラッグで移動できます', zoomPanHelpMobile: 'ピンチで拡大、ドラッグで移動できます', zoomReset: '表示を戻す', regionNavigation: '変化した場所を順に確認', previousRegion: '前の変化', nextRegion: '次の変化', regionPosition: '変化 {current} / {total}', noRegions: '変化した場所はありません', ignoreTitle: '無視する範囲', ignoreHelp: '光の反射や時計など、毎回変わる場所を比較対象から外せます。', ignoreModeStart: '範囲を追加', ignoreModeStop: '追加を終了', ignoreHideFrames: '枠を隠す', ignoreShowFrames: '枠を表示', ignoreUndo: '1つ戻す', ignoreClear: 'すべて消す', ignoreHintIdle: '「範囲を追加」を押して、画像上をドラッグするとその部分を無視できます。', ignoreHintActive: '追加中です。画像上をドラッグして無視する範囲を囲んでください。', ignoreCount: '無視する範囲: {count}', ignoreAdded: '無視する範囲を追加しました。', ignoreRemoved: '最後の範囲を取り消しました。', ignoreCleared: '無視する範囲を消しました。', minAreaCurrent: 'いまの目安: 約{value} px²', cameraGuideButton: 'Beforeに合わせて撮影', cameraGuideButtonHelp: 'Beforeを重ねて撮影位置を合わせます', cameraGuideNeedBefore: '先にBeforeを追加すると撮影ガイドを使えます', cameraGuideTitle: 'After撮影ガイド', cameraGuideIntro: 'Beforeが半透明で重なります。輪郭や角が合うように端末の位置を合わせてから撮影してください。', cameraGuideStarting: 'カメラを準備しています…', cameraGuideReady: '位置を合わせたら撮影してください', cameraGuideOpacity: 'Beforeの濃さ', cameraGuideTip: 'Beforeの線とカメラ映像が重なるほど、比較しやすくなります。', cameraGuideHideBefore: 'Beforeを隠す', cameraGuideShowBefore: 'Beforeを表示', cameraGuideCapture: '撮影してAfterに使う', cameraGuideCapturing: '撮影しています…', cameraGuideCaptured: '撮影した写真をAfterに追加しました。', cameraGuidePrivacy: 'カメラ映像と撮影した写真は端末内だけで扱います。カメラの利用にはブラウザーの許可が必要です。', cameraGuideUnavailable: 'このブラウザーでは撮影ガイドを利用できません。通常の「Afterを追加」を使ってください。', cameraGuidePermissionError: 'カメラを開けませんでした。ブラウザーのカメラ許可を確認してください。', cameraGuideNoCamera: '利用できるカメラが見つかりませんでした。', cameraGuideOpenError: 'カメラを開けませんでした。通常の「Afterを追加」をお試しください。', cameraGuideCaptureError: '撮影に失敗しました。もう一度お試しください。', cancel: 'キャンセル'
+          helpBasicsTitle: '基本操作', helpStep1: 'Beforeに元の写真、Afterに比較したい写真を選びます。Afterは「Beforeに合わせて撮影」でも追加できます。', helpStep2: '「2枚を比較する」を押すと、位置がそろい、違いが赤く表示されます。', helpStep3: '影などが目立つときは「結果を調整」を開きます。時計など判定から外したい部分は「無視する範囲」で囲みます。', helpStep4: '「次の変化」で大きな違いから順に確認できます。拡大や移動は保存するPNGに影響しません。', helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '画像と比較結果はこの端末内だけで処理されます。このアプリから画像をアップロードせず、比較に必要な機能も実行時に外部から読み込みません。', helpLimitsTitle: 'うまくズレを合わせにくい写真', helpLimit1: '撮影位置が大きく異なり、手前と奥の物でズレ方が大きく違う写真', helpLimit2: '無地の壁など、対応付けられる模様や角がほとんどない写真', helpLimit3: '大部分が別の物で隠れている、または構図が大きく変わった写真', helpLimit4: '強い影、照明、反射の変化は「物の変化」として検出される場合があります。', helpNotesTitle: '注意事項', helpNoteResolution: '動作を安定させるため、写真は選んだ「写真の細かさ」に合わせて縮小して比較します。保存画像も同じ大きさです。', helpNoteDecision: '自動で見つけた変化は確認の補助です。工事・品質検査など重要な判定では元画像も確認してください。', helpNoteReplacement: '写真を選び直すと比較結果が消えます。Beforeを変えない場合だけ、次のAfterに無視する範囲を引き継げます。読み込み中は比較・保存できません。読み込みに失敗した場合は元画像が残りますが、再比較が必要です。キャンセルや形式・サイズの不適合では結果は残ります。', helpNoteMemory: '大きな写真は端末のメモリを多く使います。スマホで不安定な場合は「写真の細かさ」を「軽め」にしてください。', helpOffline: 'GitHub Pages版も、ページ読み込み後の比較処理は端末内だけで行います。完全オフラインではdist/index.htmlを直接開けます。', viewSliderTitle: '境界で比較', viewSliderDesc: '指で動かしてBefore / Afterを見比べます', viewBlinkTitle: '交互に見る', viewBlinkDesc: 'Before / Afterを交互に切り替えて変化を見ます', viewHintSlider: '境界線を動かしながら、BeforeとAfterを左右で見比べます。', viewHintBlink: 'BeforeとAfterを交互に表示しています。変わった場所を目で追いたいときに便利です。', sliderBalance: '境界位置', sliderLeft: 'After', sliderRight: 'Before', blinkSpeed: '切り替え速度', blinkSpeedSlow: 'ゆっくり', blinkSpeedNormal: '標準', blinkSpeedFast: '速め', blinkPause: '一時停止', blinkResume: '再開', zoomPanTitle: '拡大して確認', zoomPanHelp: 'ピンチで拡大、ドラッグで移動できます', zoomPanHelpMobile: 'ピンチで拡大、ドラッグで移動できます', zoomReset: '全体', regionNavigation: '変化した場所を順に確認', previousRegion: '前の変化', nextRegion: '次の変化', regionPosition: '変化 {current} / {total}', noRegions: '変化した場所はありません', ignoreTitle: '無視する範囲', ignoreHelp: '光の反射や時計など、毎回変わる場所を比較対象から外せます。', ignoreModeStart: '範囲を追加', ignoreModeStop: '追加を終了', ignoreHideFrames: '枠を隠す', ignoreShowFrames: '枠を表示', ignoreUndo: '1つ戻す', ignoreClear: 'すべて消す', ignoreHintIdle: '「範囲を追加」を押して、画像上をドラッグするとその部分を無視できます。', ignoreHintActive: '追加中です。画像上をドラッグして無視する範囲を囲んでください。', ignoreCount: '無視する範囲: {count}', ignoreAdded: '無視する範囲を追加しました。', ignoreRemoved: '最後の範囲を取り消しました。', ignoreCleared: '無視する範囲を消しました。', minAreaCurrent: 'いまの目安: 約{value} px²', cameraGuideButton: 'Beforeに合わせて撮影', cameraGuideButtonHelp: 'Beforeを重ねて撮影位置を合わせます', cameraGuideNeedBefore: '先にBeforeを追加すると撮影ガイドを使えます', cameraGuideTitle: 'After撮影ガイド', cameraGuideIntro: 'Beforeが半透明で重なります。輪郭や角が合うように端末の位置を合わせてから撮影してください。', cameraGuideStarting: 'カメラを準備しています…', cameraGuideReady: '位置を合わせたら撮影してください', cameraGuideOpacity: 'Beforeの濃さ', cameraGuideTip: 'Beforeの線とカメラ映像が重なるほど、比較しやすくなります。', cameraGuideHideBefore: 'Beforeを隠す', cameraGuideShowBefore: 'Beforeを表示', cameraGuideCapture: '撮影してAfterに使う', cameraGuideCapturing: '撮影しています…', cameraGuideCaptured: '撮影した写真をAfterに追加しました。', cameraGuidePrivacy: 'カメラ映像と撮影した写真は端末内だけで扱います。カメラの利用にはブラウザーの許可が必要です。', cameraGuideUnavailable: 'このブラウザーでは撮影ガイドを利用できません。通常の「Afterを追加」を使ってください。', cameraGuidePermissionError: 'カメラを開けませんでした。ブラウザーのカメラ許可を確認してください。', cameraGuideNoCamera: '利用できるカメラが見つかりませんでした。', cameraGuideOpenError: 'カメラを開けませんでした。通常の「Afterを追加」をお試しください。', cameraGuideCaptureError: '撮影に失敗しました。もう一度お試しください。', cancel: 'キャンセル'
         },
         en: {
+          manualStart: "Align photos manually", manualInstructions: "Pick four matching landmarks in the same order. Use points that are spread across both photos.", manualBefore: "Pick point on Before", manualAfter: "Pick point on After", manualKeys: "Use arrow keys to move the crosshair, Shift to step farther, and Enter to pick.", manualUndo: "Undo pair", manualPreview: "Preview overlap", manualApply: "Compare with this alignment", manualNext: "Pick point {n} on {side}", manualCheck: "Check that the photos line up, then compare.", manualInvalid: "Points are too close or out of order. Pick the same landmarks in the same order.", manualReady: "Four pairs selected. Preview the overlap.", qualityManual: "Manual", keepIgnores: "Reuse ignored areas for the next After photo", zoomIn: "Zoom in", zoomOut: "Zoom out",
           buildInfo: 'App information', appVersion: 'Version', appLicense: 'License', builtAt: 'Built (UTC)', licenseTextTitle: 'MIT license text', thirdPartyTitle: 'Third-party library',
           brandMeta: 'Photo alignment and comparison', helpTitle: 'How to use & notes', close: 'Close', lead: 'Compare two photos of the same place. Differences appear in red.', localBadge: 'Fully local processing',
           sourceTitle: '1. Choose photos', referenceTitle: 'Before (reference)', compareTitle: 'After (compare)', addReference: 'Add Before', fileFallback: 'Choose from files', addCompare: 'Add After', dropHint: 'or drop a photo here', replace: 'Replace', remove: 'Remove', swap: 'Swap Before / After', runCompare: 'Compare two photos',
@@ -916,7 +978,7 @@ SOFTWARE.</pre></details>
           phaseEmptyTitle: 'Add two images', phaseEmptyDetail: 'JPEG / PNG / WebP · up to 40 MB each', phaseReadyTitle: 'Both photos are ready', phaseReadyDetailDesktop: 'Press “Compare two photos” to check the changes', phaseReadyDetailMobile: 'Press “Compare two photos” to check the changes', phaseDecodingTitle: 'Loading image', phaseDecodingDetail: 'Wait for image decoding before comparing', phaseLoadingTitle: 'Preparing comparison', phaseLoadingDetail: 'Preparing the comparison feature on this device', phaseProcessingTitle: 'Aligning the photos and comparing', phaseProcessingDetail: 'Finding common landmarks in the two photos. Large photos can take longer.', phaseDiffTitle: 'Updating the result', phaseDiffDetail: 'Keeping the photo alignment and updating only the highlighted changes', phaseResultTitle: 'Comparison complete', phaseErrorTitle: 'Could not compare',
           qualityHigh: 'Good', qualityMedium: 'Fair', qualityLow: 'Low', resultSummary: 'Alignment succeeded. {changed}% of the valid overlap is marked as changed.', noChangeSummary: 'Alignment succeeded, but no large change regions were found with the current settings.',
           fileTooLarge: 'Each image must be 40 MB or smaller.', unsupportedImage: 'Choose a JPEG, PNG, or WebP image.', decodeFailed: 'The image could not be decoded. Try another image.', runtimeMissing: 'The comparison feature could not be prepared. Reload the page. If the problem continues, rebuild the app.', notEnoughFeatures: 'Not enough common landmarks were found in the two photos. Try a closer composition with more visible shapes or patterns.', homographyFailed: 'The two photos could not be aligned reliably. Their camera positions or compositions may be too different.', overlapTooSmall: 'The aligned overlap is too small. Try photos with a closer composition.', genericError: 'An error occurred while processing the images.', sourceChanged: 'The previous result was cleared because an image changed.', settingsUpdated: 'Settings updated.', saved: 'PNG saved.', compareComplete: 'Comparison complete.', swapped: 'Reference and comparison images swapped.',
-          helpBasicsTitle: 'Basics', helpStep1: 'Choose the original photo for Before and the newer one for After. To take a new photo, use “Take After with guide”.', helpStep2: 'Select Compare to align the photos and highlight differences in red.', helpStep3: 'Use “Tune the result” if shadows stand out. Mark areas such as clocks to leave them out of the comparison.', helpStep4: 'Use Next change to see the largest changes first. Zooming and panning do not affect the saved PNG.', helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'Images and comparison results stay on this device. The app does not upload your photos, and the comparison feature is not downloaded from elsewhere while you use it.', helpLimitsTitle: 'Photos that are harder to align', helpLimit1: 'The camera moved a lot, so nearby and distant objects shift by very different amounts', helpLimit2: 'Featureless scenes such as a plain wall with almost no texture or corners', helpLimit3: 'Most of the scene is occluded or the composition changed substantially', helpLimit4: 'Strong shadows, lighting, and reflections can be detected as visual changes.', helpNotesTitle: 'Notes', helpNoteResolution: 'To keep the app stable, photos are resized according to the selected Photo detail setting. Saved results use the same size.', helpNoteDecision: 'Automatic differences are a review aid. For construction, quality, or other important decisions, inspect the original photos too.', helpNoteReplacement: 'Selecting a supported image up to 40 MB clears the old result and ignored areas immediately. Compare and Save wait for decoding. A failed decode keeps the prior image but requires a new comparison. Cancelling or choosing an unsupported or oversized file keeps the existing result.', helpNoteMemory: 'Large photos use more device memory. If your phone becomes unstable, set Photo detail to Light.', helpOffline: 'On GitHub Pages, comparison still runs locally after the page loads. For fully offline use, open dist/index.html directly.', viewSliderTitle: 'Use a slider', viewSliderDesc: 'Drag to compare Before and After side by side', viewBlinkTitle: 'Blink view', viewBlinkDesc: 'Alternate Before and After to spot changes', viewHintSlider: 'Move the divider to compare Before and After side by side.', viewHintBlink: 'Before and After are alternating. This is useful when you want to spot changes by eye.', sliderBalance: 'Divider position', sliderLeft: 'After', sliderRight: 'Before', blinkSpeed: 'Blink speed', blinkSpeedSlow: 'Slow', blinkSpeedNormal: 'Normal', blinkSpeedFast: 'Fast', blinkPause: 'Pause', blinkResume: 'Resume', zoomPanTitle: 'Zoom in to inspect', zoomPanHelp: 'Pinch to zoom and drag to move around', zoomPanHelpMobile: 'Pinch to zoom and drag to move around', zoomReset: 'Reset view', regionNavigation: 'Browse changed regions', previousRegion: 'Previous change', nextRegion: 'Next change', regionPosition: 'Change {current} of {total}', noRegions: 'No changed regions', ignoreTitle: 'Ignore areas', ignoreHelp: 'Exclude places such as reflections or clocks that naturally change every time.', ignoreModeStart: 'Add area', ignoreModeStop: 'Stop adding', ignoreHideFrames: 'Hide outlines', ignoreShowFrames: 'Show outlines', ignoreUndo: 'Undo last', ignoreClear: 'Clear all', ignoreHintIdle: 'Press “Add area”, then drag on the image to ignore that part.', ignoreHintActive: 'Adding mode is on. Drag on the image to mark an area to ignore.', ignoreCount: 'Ignored areas: {count}', ignoreAdded: 'Ignored area added.', ignoreRemoved: 'Last ignored area removed.', ignoreCleared: 'Ignored areas cleared.', minAreaCurrent: 'Current guide: about {value} px²', cameraGuideButton: 'Take After with guide', cameraGuideButtonHelp: 'Overlay Before to match the camera position', cameraGuideNeedBefore: 'Add Before first to use the camera guide', cameraGuideTitle: 'After camera guide', cameraGuideIntro: 'Before is overlaid transparently. Match the main edges and corners, then take the After photo.', cameraGuideStarting: 'Preparing the camera…', cameraGuideReady: 'Match the position, then take the photo', cameraGuideOpacity: 'Before opacity', cameraGuideTip: 'The closer the Before outlines match the live camera, the easier the comparison will be.', cameraGuideHideBefore: 'Hide Before', cameraGuideShowBefore: 'Show Before', cameraGuideCapture: 'Take photo and use as After', cameraGuideCapturing: 'Taking photo…', cameraGuideCaptured: 'The captured photo was added as After.', cameraGuidePrivacy: 'The camera preview and captured photo stay on this device. Browser camera permission is required.', cameraGuideUnavailable: 'The camera guide is not available in this browser. Use “Add After” instead.', cameraGuidePermissionError: 'The camera could not be opened. Check your browser camera permission.', cameraGuideNoCamera: 'No available camera was found.', cameraGuideOpenError: 'The camera could not be opened. Try “Add After” instead.', cameraGuideCaptureError: 'The photo could not be captured. Please try again.', cancel: 'Cancel'
+          helpBasicsTitle: 'Basics', helpStep1: 'Choose the original photo for Before and the newer one for After. To take a new photo, use “Take After with guide”.', helpStep2: 'Select Compare to align the photos and highlight differences in red.', helpStep3: 'Use “Tune the result” if shadows stand out. Mark areas such as clocks to leave them out of the comparison.', helpStep4: 'Use Next change to see the largest changes first. Zooming and panning do not affect the saved PNG.', helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'Images and comparison results stay on this device. The app does not upload your photos, and the comparison feature is not downloaded from elsewhere while you use it.', helpLimitsTitle: 'Photos that are harder to align', helpLimit1: 'The camera moved a lot, so nearby and distant objects shift by very different amounts', helpLimit2: 'Featureless scenes such as a plain wall with almost no texture or corners', helpLimit3: 'Most of the scene is occluded or the composition changed substantially', helpLimit4: 'Strong shadows, lighting, and reflections can be detected as visual changes.', helpNotesTitle: 'Notes', helpNoteResolution: 'To keep the app stable, photos are resized according to the selected Photo detail setting. Saved results use the same size.', helpNoteDecision: 'Automatic differences are a review aid. For construction, quality, or other important decisions, inspect the original photos too.', helpNoteReplacement: 'Choosing another image clears the result. You can reuse ignored areas once for another After if Before has not changed. Compare and Save wait for decoding. A failed decode keeps the prior image but requires a new comparison. Cancelling or choosing an unsupported or oversized file keeps the existing result.', helpNoteMemory: 'Large photos use more device memory. If your phone becomes unstable, set Photo detail to Light.', helpOffline: 'On GitHub Pages, comparison still runs locally after the page loads. For fully offline use, open dist/index.html directly.', viewSliderTitle: 'Split view', viewSliderDesc: 'Drag to compare Before and After side by side', viewBlinkTitle: 'Blink view', viewBlinkDesc: 'Alternate Before and After to spot changes', viewHintSlider: 'Move the divider to compare Before and After side by side.', viewHintBlink: 'Before and After are alternating. This is useful when you want to spot changes by eye.', sliderBalance: 'Divider position', sliderLeft: 'After', sliderRight: 'Before', blinkSpeed: 'Blink speed', blinkSpeedSlow: 'Slow', blinkSpeedNormal: 'Normal', blinkSpeedFast: 'Fast', blinkPause: 'Pause', blinkResume: 'Resume', zoomPanTitle: 'Zoom in to inspect', zoomPanHelp: 'Pinch to zoom and drag to move around', zoomPanHelpMobile: 'Pinch to zoom and drag to move around', zoomReset: 'Fit', regionNavigation: 'Browse changed regions', previousRegion: 'Previous change', nextRegion: 'Next change', regionPosition: 'Change {current} of {total}', noRegions: 'No changed regions', ignoreTitle: 'Ignore areas', ignoreHelp: 'Exclude places such as reflections or clocks that naturally change every time.', ignoreModeStart: 'Add area', ignoreModeStop: 'Stop adding', ignoreHideFrames: 'Hide outlines', ignoreShowFrames: 'Show outlines', ignoreUndo: 'Undo last', ignoreClear: 'Clear all', ignoreHintIdle: 'Press “Add area”, then drag on the image to ignore that part.', ignoreHintActive: 'Adding mode is on. Drag on the image to mark an area to ignore.', ignoreCount: 'Ignored areas: {count}', ignoreAdded: 'Ignored area added.', ignoreRemoved: 'Last ignored area removed.', ignoreCleared: 'Ignored areas cleared.', minAreaCurrent: 'Current guide: about {value} px²', cameraGuideButton: 'Take After with guide', cameraGuideButtonHelp: 'Overlay Before to match the camera position', cameraGuideNeedBefore: 'Add Before first to use the camera guide', cameraGuideTitle: 'After camera guide', cameraGuideIntro: 'Before is overlaid transparently. Match the main edges and corners, then take the After photo.', cameraGuideStarting: 'Preparing the camera…', cameraGuideReady: 'Match the position, then take the photo', cameraGuideOpacity: 'Before opacity', cameraGuideTip: 'The closer the Before outlines match the live camera, the easier the comparison will be.', cameraGuideHideBefore: 'Hide Before', cameraGuideShowBefore: 'Show Before', cameraGuideCapture: 'Take photo and use as After', cameraGuideCapturing: 'Taking photo…', cameraGuideCaptured: 'The captured photo was added as After.', cameraGuidePrivacy: 'The camera preview and captured photo stay on this device. Browser camera permission is required.', cameraGuideUnavailable: 'The camera guide is not available in this browser. Use “Add After” instead.', cameraGuidePermissionError: 'The camera could not be opened. Check your browser camera permission.', cameraGuideNoCamera: 'No available camera was found.', cameraGuideOpenError: 'The camera could not be opened. Try “Add After” instead.', cameraGuideCaptureError: 'The photo could not be captured. Please try again.', cancel: 'Cancel'
         }
       };
 
@@ -936,6 +998,8 @@ SOFTWARE.</pre></details>
         result: null,
         regionIndex: -1,
         view: 'diff',
+        split: 50,
+        manualAvailable: false,
         ignoredRegions: [],
         ignoreDraft: null,
         ignoreMode: false,
@@ -950,6 +1014,7 @@ SOFTWARE.</pre></details>
         outputTouched: false
       };
       const stageInteraction = { pointers: new Map(), mode: '', anchor: null, lastX: 0, lastY: 0, pinchStartDistance: 0, pinchStartZoom: 1 };
+      let manual = null;
       let cameraGuideGeneration = 0;
       let cancelCameraMetadata = null;
 
@@ -1133,6 +1198,8 @@ function updateIgnoreUi() {
   $('#undoIgnoreButton').disabled = count === 0;
   $('#clearIgnoreButton').disabled = count === 0;
   $('#ignoreCountChip').textContent = t('ignoreCount').replace('{count}', formatNumber(count));
+  $('#keepIgnoresRow').hidden = count === 0 || !state.sources.reference;
+  if ($('#keepIgnoresRow').hidden) $('#keepIgnores').checked = false;
   $('#ignoreHint').textContent = state.ignoreMode ? t('ignoreHintActive') : t('ignoreHintIdle');
 }
 function stageMetrics() {
@@ -1151,14 +1218,19 @@ function applyStageTransform() {
   const content = $('#resultStageContent');
   const totalScale = state.viewport.baseScale * state.viewport.zoom;
   content.style.transform = `translate(${state.viewport.panX}px, ${state.viewport.panY}px) scale(${totalScale})`;
+  positionDivider();
   $('#stageZoomValue').textContent = `${formatNumber(state.viewport.zoom * 100, 0)}%`;
 }
 function fitStage(resetZoom = false) {
   const stage = $('#resultStage'); const canvas = $('#resultCanvas');
   if (!canvas.width || !canvas.height) return;
-  const stageWidth = Math.max(1, stage.clientWidth || 1);
-  const idealHeight = Math.min(window.innerHeight * (matchMedia('(max-width: 600px)').matches ? 0.54 : 0.68), stageWidth * (canvas.height / canvas.width));
-  stage.style.height = `${Math.max(matchMedia('(max-width: 600px)').matches ? 220 : 280, Math.round(idealHeight))}px`;
+  const panelWidth = Math.max(1, $('#resultSection').clientWidth || 1);
+  stage.style.width = '100%';
+  const available = Math.max(1, Math.min(panelWidth,stage.clientWidth || 1));
+  const maxHeight = Math.max(80, window.innerHeight * (matchMedia('(max-width: 600px)').matches ? 0.58 : 0.68));
+  const width = Math.min(available, maxHeight * canvas.width / canvas.height);
+  stage.style.width = width + 'px';
+  stage.style.height = (width * canvas.height / canvas.width) + 'px';
   const m = stageMetrics();
   state.viewport.baseScale = Math.min(m.stageWidth / m.width, m.stageHeight / m.height);
   if (resetZoom) state.viewport.zoom = 1;
@@ -1254,6 +1326,7 @@ function setView(view) {
         updateMinAreaUi();
         updateIgnoreUi();
         updateCameraGuideUi();
+        if (manual && $('#manualDialog').open) drawManual();
         if (state.view === 'blink') $('#blinkToggleButton').textContent = state.blinkRunning ? t('blinkPause') : t('blinkResume');
         if (state.result) renderResult();
       }
@@ -1277,6 +1350,7 @@ function setView(view) {
         if (phase === 'ready') detailKey = matchMedia('(max-width: 600px)').matches ? 'phaseReadyDetailMobile' : 'phaseReadyDetailDesktop';
         $('#phaseTitle').textContent = t(titleKey);
         $('#phaseDetail').textContent = state.phaseDetail || (detailKey ? t(detailKey) : '');
+        $('#manualStart').hidden = !state.manualAvailable || phase !== 'error';
         const busy = hasPendingDecode() || phase === 'loading-runtime' || phase === 'processing' || phase === 'processing-diff';
         const ready = Boolean(state.sources.reference && state.sources.compare) && !busy;
         $('#compareButton').disabled = !ready;
@@ -1293,6 +1367,8 @@ function setView(view) {
       function clearError() { const box = $('#errorBox'); box.textContent = ''; box.classList.remove('show'); }
       function invalidateResult(showNotice = false) {
         state.generation += 1;
+        state.manualAvailable = false; resetManual();
+        stageInteraction.pointers.clear(); stageInteraction.mode = ''; state.split = 50;
         clearTimeout(diffRefreshTimer);
         diffRefreshTimer = 0;
         diffRefreshGeneration += 1;
@@ -1344,8 +1420,11 @@ function setView(view) {
         if (!isSupportedImage(file)) { toast(t('unsupportedImage'), { tone: 'warning' }); return false; }
         if (file.size > 40 * 1024 * 1024) { toast(t('fileTooLarge'), { tone: 'warning' }); return false; }
         const decodeToken = ++state.decodeGeneration[side];
+        const carry = side === 'compare' && !!state.sources.reference && !state.pendingDecode.reference && $('#keepIgnores').checked;
+        $('#keepIgnores').checked = false;
         state.pendingDecode[side] = true;
-        clearIgnoreState();
+        if (!carry) clearIgnoreState();
+        else { state.ignoreMode = false; state.ignoreDraft = null; updateIgnoreUi(); }
         invalidateResult(Boolean(state.sources[side] || state.result));
         try {
           const decoded = await decodeImage(file);
@@ -1579,11 +1658,11 @@ function setView(view) {
         } finally { [ref, aligned, validRgba, refGray, alignedGray, valid, a, b, diff, rawMask, filtered, hierarchy, contours, kernel].forEach(safeDelete); }
       }
 
-      function qualityKey(alignment) { if (!alignment) return ''; if (alignment.inliers >= 35 && alignment.inlierRatio >= 0.48) return 'qualityHigh'; if (alignment.inliers >= 16 && alignment.inlierRatio >= 0.30) return 'qualityMedium'; return 'qualityLow'; }
+      function qualityKey(alignment) { if (!alignment) return ''; if (alignment.manual) return 'qualityManual'; if (alignment.inliers >= 35 && alignment.inlierRatio >= 0.48) return 'qualityHigh'; if (alignment.inliers >= 16 && alignment.inlierRatio >= 0.30) return 'qualityMedium'; return 'qualityLow'; }
       function updateStatsUi() {
         if (!state.alignment || !state.result) return;
         $('#qualityStat').textContent = t(qualityKey(state.alignment));
-        $('#matchStat').textContent = `${formatNumber(state.alignment.goodMatches)} / ${formatNumber(state.alignment.inliers)}`;
+        $('#matchStat').textContent = state.alignment.manual ? '—' : `${formatNumber(state.alignment.goodMatches)} / ${formatNumber(state.alignment.inliers)}`;
         $('#changeStat').textContent = `${formatNumber(state.result.changedPercent, state.result.changedPercent < 1 ? 2 : 1)}%`;
         $('#regionStat').textContent = formatNumber(state.result.regions.length);
         $('#resultResolution').textContent = `${state.alignment.width} × ${state.alignment.height}`;
@@ -1599,12 +1678,7 @@ function renderResult() {
   const canvas = $('#resultCanvas'); const { width, height, referenceCanvas, alignedCanvas } = state.alignment;
   if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; $('#resultStageContent').style.width = `${width}px`; $('#resultStageContent').style.height = `${height}px`; fitStage(true); }
   const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, width, height);
-  const slider = Number($('#sliderRange').value) / 100;
-  const drawLabel = (text, x, align='left') => {
-    ctx.save(); ctx.font = `${Math.max(13, Math.round(Math.max(width,height)/55))}px sans-serif`; ctx.textAlign = align; ctx.textBaseline = 'top';
-    const padding = 8; const metrics = ctx.measureText(text); const boxWidth = metrics.width + padding * 2; const tx = align === 'left' ? x : x - boxWidth;
-    ctx.fillStyle = 'rgba(32,33,31,.62)'; ctx.fillRect(tx, 10, boxWidth, 28); ctx.fillStyle = '#fff'; ctx.fillText(text, tx + padding, 16); ctx.restore();
-  };
+  const slider = state.split / 100;
   if (state.view === 'reference') ctx.drawImage(referenceCanvas, 0, 0);
   else if (state.view === 'aligned') ctx.drawImage(alignedCanvas, 0, 0);
   else if (state.view === 'overlay') { ctx.drawImage(referenceCanvas, 0, 0); ctx.globalAlpha = Number($('#overlayRange').value) / 100; ctx.drawImage(alignedCanvas, 0, 0); ctx.globalAlpha = 1; }
@@ -1612,11 +1686,9 @@ function renderResult() {
     ctx.drawImage(referenceCanvas, 0, 0);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, width * slider, height); ctx.clip(); ctx.drawImage(alignedCanvas, 0, 0); ctx.restore();
     const x = Math.round(width * slider); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(3, Math.round(width / 500)); ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
-    drawLabel(t('sliderLeft'), 12, 'left'); drawLabel(t('sliderRight'), width - 12, 'right');
   }
   else if (state.view === 'blink') {
-    if (state.blinkFrame === 'aligned') { ctx.drawImage(alignedCanvas, 0, 0); drawLabel(t('overlayAfter'), 12, 'left'); }
-    else { ctx.drawImage(referenceCanvas, 0, 0); drawLabel(t('overlayBefore'), 12, 'left'); }
+    ctx.drawImage(state.blinkFrame === 'aligned' ? alignedCanvas : referenceCanvas, 0, 0);
   }
   else {
     ctx.drawImage(referenceCanvas, 0, 0); ctx.drawImage(state.result.overlayCanvas, 0, 0);
@@ -1625,15 +1697,123 @@ function renderResult() {
   }
   drawIgnoredRegions(ctx, width, height);
   $('#overlayControl').classList.toggle('show', state.view === 'overlay');
-  $('#sliderControl').classList.toggle('show', state.view === 'slider');
   $('#blinkControl').classList.toggle('show', state.view === 'blink');
-  const hintKeys = { diff: 'viewHintDiff', overlay: 'viewHintOverlay', slider: 'viewHintSlider', blink: 'viewHintBlink', reference: 'viewHintReference', aligned: 'viewHintAligned' };
-  $('#viewExplainer').textContent = t(hintKeys[state.view] || 'viewHintDiff');
   $('#stageModeHint').textContent = state.ignoreMode ? t('ignoreHintActive') : '';
   if (state.view === 'reference' || state.view === 'aligned') $('#sourceViewDetails').open = true;
   $$('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
-  $('#sliderValue').textContent = `${$('#sliderRange').value}%`;
+  $('#stageLabels').hidden = state.view !== 'slider' && state.view !== 'blink';
+  $('#stageLeft').textContent = state.view === 'slider' ? (state.split ? t('sliderLeft') : t('sliderRight')) : t(state.blinkFrame === 'aligned' ? 'overlayAfter' : 'overlayBefore');
+  $('#stageRight').textContent = state.view === 'slider' && state.split > 0 && state.split < 100 ? t('sliderRight') : '';
+  positionDivider();
 }
+
+
+function positionDivider() {
+  const h=$('#splitHandle'),m=stageMetrics(),x=state.viewport.panX+m.width*state.viewport.baseScale*state.viewport.zoom*state.split/100;
+  h.hidden=state.view!=='slider'||state.ignoreMode;
+  h.classList.toggle('offscreen',x<-.8||x>m.stageWidth+.8);
+  h.style.left=Math.min(Math.max(0,m.stageWidth-44),Math.max(0,x-22))+'px';
+  h.setAttribute('aria-valuenow',state.split);h.setAttribute('aria-valuetext',state.split+'% '+t('sliderLeft'));
+}
+function setDivider(value) {
+  if (state.view!=='slider'||!state.result||state.ignoreMode) return;
+  state.split=Math.min(100,Math.max(0,Math.round(value)));renderResult();
+}
+const unit=n=>Math.min(1,Math.max(0,n));
+function manualPointSetsValid(a,b){
+  if(a.length!==4||b.length!==4)return false;
+  for(const set of [a,b]){
+    if(!set.every(p=>[p.x,p.y].every(v=>Number.isFinite(v)&&v>=0&&v<=1)))return false;
+    for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(Math.hypot(set[i].x-set[j].x,set[i].y-set[j].y)<.03)return false;
+  }
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)for(let k=j+1;k<4;k++){
+    const cross=([p,q,r])=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x);
+    const x=cross([a[i],a[j],a[k]]),y=cross([b[i],b[j],b[k]]);
+    if(Math.abs(x)<.004||Math.abs(y)<.004||Math.sign(x)!==Math.sign(y))return false;
+  }
+  return true;
+}
+function alignManual(cv,referenceCanvas,compareCanvas,points){
+  if(!manualPointSetsValid(points.reference,points.compare))throw new Error('INVALID_POINTS');
+  const width=referenceCanvas.width,height=referenceCanvas.height,resources=[];
+  const track=o=>{resources.push(o);return o;};
+  try{
+    const cmp=track(cv.imread(compareCanvas));
+    const src=track(new cv.Mat(4,1,cv.CV_32FC2)),dst=track(new cv.Mat(4,1,cv.CV_32FC2)),mask=track(new cv.Mat());
+    src.data32F.set(points.compare.flatMap(p=>[p.x*cmp.cols,p.y*cmp.rows]));
+    dst.data32F.set(points.reference.flatMap(p=>[p.x*width,p.y*height]));
+    const H=track(cv.findHomography(src,dst,0,0,mask));
+    if(!H||H.empty()||!homographyLooksFinite(cv,H,cmp.cols,cmp.rows,width,height))throw new Error('INVALID_POINTS');
+    const aligned=track(new cv.Mat()),valid=track(new cv.Mat()),validSrc=track(new cv.Mat(cmp.rows,cmp.cols,cv.CV_8UC1,new cv.Scalar(255,255,255,255)));
+    const size=new cv.Size(width,height),fill=new cv.Scalar(0,0,0,0);
+    cv.warpPerspective(cmp,aligned,H,size,cv.INTER_LINEAR,cv.BORDER_CONSTANT,fill);
+    cv.warpPerspective(validSrc,valid,H,size,cv.INTER_NEAREST,cv.BORDER_CONSTANT,fill);
+    const overlapRatio=cv.countNonZero(valid)/(width*height);
+    if(overlapRatio<.25)throw new Error('OVERLAP_TOO_SMALL');
+    return {manual:true,referenceCanvas,alignedCanvas:cvCanvas(cv,aligned),validCanvas:cvCanvas(cv,valid),width,height,overlapRatio};
+  }finally{resources.reverse().forEach(safeDelete);}
+}
+function resetManual(){
+  manual=null;const dialog=$('#manualDialog');if(dialog?.open)dialog.close();
+  for(const id of ['manualBefore','manualAfter','manualOverlay']){const c=$('#'+id);if(c){c.width=1;c.height=1;}}
+}
+function openManual(){
+  if(!state.manualAvailable||hasPendingDecode()||!state.cv||$('#manualDialog').open)return;
+  const maxEdge=Number($('#maxEdgeSelect').value);
+  manual={generation:state.generation,maxEdge,points:{reference:[],compare:[]},cursors:{reference:{x:.5,y:.5},compare:{x:.5,y:.5}},input:{reference:processingCanvas(state.sources.reference,maxEdge),compare:processingCanvas(state.sources.compare,maxEdge)},candidate:null,error:''};
+  for(const [side,id] of [['reference','manualBefore'],['compare','manualAfter']]){
+    const img=manual.input[side],c=$('#'+id),scale=Math.min(1,520/Math.max(img.width,img.height));
+    c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
+  }
+  $('#manualDialog').showModal();drawManual();
+}
+function drawManual(){
+  if(!manual)return;
+  const {points,cursors,input,candidate,error}=manual;
+  const side=points.reference.length===points.compare.length?'reference':'compare';
+  for(const [key,id]of [['reference','manualBefore'],['compare','manualAfter']]){
+    const c=$('#'+id),ctx=c.getContext('2d');
+    ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(input[key],0,0,c.width,c.height);
+    if(key===side&&points.compare.length<4){
+      const x=cursors[key].x*c.width,y=cursors[key].y*c.height;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(x-6,y-6,12,12);
+    }
+    points[key].forEach((p,i)=>{const x=p.x*c.width,y=p.y*c.height;ctx.fillStyle='#155a48';ctx.fillRect(x-8,y-8,16,16);ctx.font='bold 11px sans-serif';ctx.fillStyle='#fff';ctx.fillText(String(i+1),x-3,y+4);});
+  }
+  $('#manualUndo').disabled=!points.reference.length;$('#manualPreview').disabled=points.compare.length!==4;$('#manualApply').disabled=!candidate;$('#manualOverlay').hidden=!candidate;
+  $('#manualStatus').textContent=error?t(error):candidate?t('manualCheck'):points.compare.length===4?t('manualReady'):t('manualNext').replace('{n}',points.compare.length+1).replace('{side}',side==='reference'?'Before':'After');
+}
+function pickManual(side,x,y){
+  const {reference,compare}=manual.points;
+  if(![x,y].every(Number.isFinite)||compare.length>=4||(side==='reference'?reference.length!==compare.length:reference.length!==compare.length+1))return;
+  manual.points[side].push({x:unit(x),y:unit(y)});manual.error='';manual.candidate=null;drawManual();
+  if(compare.length===4)$('#manualPreview').focus?.();else $('#'+(side==='reference'?'manualAfter':'manualBefore')).focus?.();
+}
+function previewManual(){
+  if(!manual||manual.generation!==state.generation||manual.maxEdge!==Number($('#maxEdgeSelect').value))return;
+  manual.candidate=null;manual.error='';
+  try{
+    const candidate=alignManual(state.cv,manual.input.reference,manual.input.compare,manual.points);
+    const c=$('#manualOverlay'),scale=Math.min(1,720/Math.max(candidate.width,candidate.height));c.width=Math.max(1,Math.round(candidate.width*scale));c.height=Math.max(1,Math.round(candidate.height*scale));
+    const ctx=c.getContext('2d');ctx.drawImage(candidate.referenceCanvas,0,0,c.width,c.height);ctx.globalAlpha=.5;ctx.drawImage(candidate.alignedCanvas,0,0,c.width,c.height);ctx.globalAlpha=1;
+    manual.candidate=candidate;
+  }catch(error){manual.error=error.message==='OVERLAP_TOO_SMALL'?'overlapTooSmall':error.message==='INVALID_POINTS'?'manualInvalid':'genericError';}
+  drawManual();if(manual.candidate)$('#manualOverlay').scrollIntoView?.({block:'nearest'});
+}
+function applyManual(){
+  if(!manual?.candidate||manual.generation!==state.generation||hasPendingDecode()||manual.maxEdge!==Number($('#maxEdgeSelect').value))return;
+  try{completeComparison(state.cv,manual.candidate);}catch(error){console.error(error);manual.error='genericError';drawManual();return;}
+  resetManual();
+}
+function completeComparison(cv,alignment){
+  const result=calculateDiff(cv,alignment);
+  state.alignment=alignment;state.result=result;state.manualAvailable=false;clearError();state.split=50;
+  // Unhide before measuring the stage.
+  $('#resultSection').classList.add('has-result');resetRegionSelection();setView('diff');
+  setPhase('result');updateStatsUi();updateResultSummary();updateMinAreaUi();renderResult();fitStage(true);
+  toast(t('compareComplete'),{tone:'success'});
+  if(matchMedia('(max-width: 600px)').matches)$('#resultSection').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+
 
 function mapProcessingError(error) {
         const code = String(error?.message || error || '');
@@ -1646,19 +1826,17 @@ function mapProcessingError(error) {
 
       async function runComparison() {
         if (!state.sources.reference || !state.sources.compare || hasPendingDecode() || state.phase === 'processing' || state.phase === 'processing-diff' || state.phase === 'loading-runtime') return;
-        const generation = state.generation; clearError();
+        const generation = state.generation; state.manualAvailable = false; resetManual(); clearError();
         try {
           setPhase('loading-runtime'); await nextFrame(); const cv = await ensureOpenCv(); if (generation !== state.generation) return;
           setPhase('processing'); await nextFrame(); if (generation !== state.generation) return;
           const maxEdge = Number($('#maxEdgeSelect').value); const referenceCanvas = processingCanvas(state.sources.reference, maxEdge); const compareCanvas = processingCanvas(state.sources.compare, maxEdge);
           const alignment = alignImages(cv, referenceCanvas, compareCanvas); if (generation !== state.generation) return;
-          state.alignment = alignment; state.result = calculateDiff(cv, alignment); resetRegionSelection(); setView('diff');
-          $('#resultSection').classList.add('has-result'); setPhase('result'); updateStatsUi(); updateResultSummary(); updateMinAreaUi(); renderResult(); fitStage(true);
-          toast(t('compareComplete'), { tone: 'success' });
-          if (matchMedia('(max-width: 600px)').matches) $('#resultSection').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+          completeComparison(cv, alignment);
         } catch (error) {
           if (generation !== state.generation) return;
-          console.error(error); state.alignment = null; state.result = null; $('#resultSection').classList.remove('has-result'); const message = mapProcessingError(error); showError(message); setPhase('error', message);
+          state.manualAvailable = /^(NOT_ENOUGH_FEATURES|HOMOGRAPHY_FAILED|OVERLAP_TOO_SMALL)$/.test(error.message);
+          if (!state.manualAvailable) console.error(error); state.alignment = null; state.result = null; $('#resultSection').classList.remove('has-result'); const message = mapProcessingError(error); showError(message); setPhase('error', message);
         }
       }
 
@@ -1709,6 +1887,35 @@ function mapProcessingError(error) {
         zone.addEventListener('drop', event => setSource(side, event.dataTransfer?.files?.[0]));
       }
 
+      $('#splitHandle').addEventListener('keydown', event => {
+        const delta = {ArrowLeft:-2,ArrowRight:2,ArrowDown:-2,ArrowUp:2,PageUp:10,PageDown:-10}[event.key];
+        if (delta !== undefined || event.key === 'Home' || event.key === 'End') {
+          event.preventDefault(); setDivider(event.key === 'Home' ? 0 : event.key === 'End' ? 100 : state.split + delta);
+        }
+      });
+      $('#manualStart').addEventListener('click', openManual);
+      $('#manualClose').addEventListener('click', () => $('#manualDialog').close());
+      $('#manualDialog').addEventListener('close', resetManual);
+      $('#manualUndo').addEventListener('click', () => { if (!manual) return; manual.points.compare.pop(); manual.points.reference.pop(); manual.candidate = null; manual.error = ''; drawManual(); });
+      $('#manualPreview').addEventListener('click', previewManual);
+      $('#manualApply').addEventListener('click', applyManual);
+      for (const [side,id] of [['reference','manualBefore'],['compare','manualAfter']]) {
+        const canvas = $('#'+id);
+        canvas.addEventListener('click', event => {
+          if (!manual || !event.detail) return;
+          const rect = canvas.getBoundingClientRect();
+          pickManual(side,(event.clientX-rect.left)/rect.width,(event.clientY-rect.top)/rect.height);
+        });
+        canvas.addEventListener('keydown', event => {
+          if (!manual) return;
+          const step=event.shiftKey ? .05 : .01;
+          const cursor=manual.cursors[side];
+          if (event.key==='Enter' || event.key===' ') { event.preventDefault(); pickManual(side,cursor.x,cursor.y); return; }
+          const d={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[event.key];
+          if (!d) return;
+          event.preventDefault(); cursor.x=unit(cursor.x+d[0]); cursor.y=unit(cursor.y+d[1]); drawManual();
+        });
+      }
       bindDropzone('reference', $('#referenceDropzone'), $('#referenceInput')); bindDropzone('compare', $('#compareDropzone'), $('#compareInput')); $$('.file-fallback-button').forEach(button => button.addEventListener('click', () => $('#' + button.dataset.target).click())); $$('#referenceFallback, #compareFallback').forEach(input => input.addEventListener('change', () => { const file = input.files?.[0]; input.value = ''; setSource(input.id.replace('Fallback',''), file); }));
       $$('[data-replace]').forEach(button => button.addEventListener('click', () => $(`#${button.dataset.replace}Input`).click()));
       $$('[data-remove]').forEach(button => button.addEventListener('click', () => removeSource(button.dataset.remove)));
@@ -1719,7 +1926,6 @@ function mapProcessingError(error) {
       $('#maxEdgeSelect').addEventListener('change', () => { updateMinAreaUi(); if (state.alignment) { invalidateResult(false); toast(t('processingSizeChanged'), { tone: 'warning' }); } });
       $$('[data-view]').forEach(button => button.addEventListener('click', () => { setView(button.dataset.view); }));
       $('#overlayRange').addEventListener('input', () => { $('#overlayValue').textContent = `${$('#overlayRange').value}%`; if (state.view === 'overlay') renderResult(); });
-      $('#sliderRange').addEventListener('input', () => { $('#sliderValue').textContent = `${$('#sliderRange').value}%`; if (state.view === 'slider') renderResult(); });
       $('#blinkSpeedSelect').addEventListener('change', () => { if (state.view === 'blink') setView('blink'); });
       $('#blinkToggleButton').addEventListener('click', () => { state.blinkRunning = !state.blinkRunning; $('#blinkToggleButton').textContent = state.blinkRunning ? t('blinkPause') : t('blinkResume'); if (!state.blinkRunning) state.blinkFrame = state.blinkFrame === 'reference' ? 'reference' : 'aligned'; renderResult(); });
       $('#outputFilename').addEventListener('input', () => { state.outputTouched = true; }); $('#outputFilename').addEventListener('blur', normalizedFilenameBase);
@@ -1757,6 +1963,7 @@ resultStage.addEventListener('pointerdown', event => {
     stageInteraction.anchor = { x: midX, y: midY, contentX: (midX - state.viewport.panX) / total, contentY: (midY - state.viewport.panY) / total };
     return;
   }
+  if (state.view === 'slider' && event.target.closest?.('#splitHandle')) { stageInteraction.mode = 'split'; return; }
   stageInteraction.mode = 'pan'; stageInteraction.lastX = event.clientX; stageInteraction.lastY = event.clientY;
 });
 resultStage.addEventListener('pointermove', event => {
@@ -1776,6 +1983,7 @@ resultStage.addEventListener('pointermove', event => {
     state.viewport.panX = midX - anchor.contentX * total; state.viewport.panY = midY - anchor.contentY * total; clampStagePan(); applyStageTransform();
     return;
   }
+  if (stageInteraction.mode === 'split') { const point = getCanvasPointFromClient(event.clientX, event.clientY); setDivider(100 * point.x / $('#resultCanvas').width); return; }
   if (stageInteraction.mode === 'pan') {
     state.viewport.panX += event.clientX - stageInteraction.lastX; state.viewport.panY += event.clientY - stageInteraction.lastY; stageInteraction.lastX = event.clientX; stageInteraction.lastY = event.clientY; clampStagePan(); applyStageTransform();
   }
@@ -1822,11 +2030,15 @@ cameraGuideDialog.addEventListener('cancel', event => { event.preventDefault(); 
       });
 
       if ('IntersectionObserver' in window) {
-        const sectionButtons = $$('[data-target]');
+        const sectionButtons = $$('#mobileBar [data-target]');
         const observer = new IntersectionObserver(entries => {
           const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
           if (!visible) return;
-          sectionButtons.forEach(button => button.classList.toggle('is-active', button.dataset.target === visible.target.id));
+          sectionButtons.forEach(button => {
+            const selected = button.dataset.target === visible.target.id;
+            button.classList.toggle('is-active', selected);
+            if (selected) button.setAttribute('aria-current','true'); else button.removeAttribute('aria-current');
+          });
         }, { rootMargin: '-25% 0px -55% 0px', threshold: [0, .1, .25, .5] });
         [$('#sourceSection'), $('#resultSection')].forEach(section => section && observer.observe(section));
       }

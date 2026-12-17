@@ -92,7 +92,7 @@ test('navigation preserves each view, PNG contents, statistics, and ignored-regi
 
 test('view switches retain position, Reset view clears selection, and language switches refresh the count', async () => {
   const f = fixture(); f.result(regions); await next(f); f.api.setView('overlay'); assert.equal(position(f), 'Change 1 of 3');
-  await f.get('languageButton').click(); assert.equal(position(f), '変化 1 / 3'); assert.equal(f.get('nextRegionButton').textContent, '次の変化');
+  await f.get('languageButton').click(); assert.equal(position(f), '変化 1 / 3'); assert.equal(f.get('nextRegionButton').getAttribute('aria-label'), '次の変化');
   await f.get('fitViewButton').click(); assert.equal(position(f), '変化 0 / 3'); assert.equal(f.api.state.viewport.zoom, 1); assert.equal(f.get('previousRegionButton').disabled, true);
   assert.equal(f.api.state.view, 'overlay'); await next(f); assert.equal(position(f), '変化 1 / 3');
 });

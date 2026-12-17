@@ -14,7 +14,7 @@ Same Spot Diff aligns the photos and marks detected differences in red. Shadows 
 
 ### [Open Same Spot Diff on GitHub Pages](https://ttomohisa.github.io/htmlapps-same-spot-diff/)
 
-GitHub Pages delivers the initial HTML. After it loads, image alignment, difference detection, zooming, ignored-area masking, Blink view, slider comparison, and PNG export are processed locally in your browser. The photos you select are not uploaded by the app.
+GitHub Pages delivers the initial HTML. After it loads, image alignment, difference detection, zooming, ignored-area masking, Blink view, split comparison, and PNG export are processed locally in your browser. The photos you select are not uploaded by the app.
 
 ![Same Spot Diff English interface highlighting differences between two synthetic photos of a workshop shelf](assets/screenshot-en.png)
 
@@ -22,12 +22,14 @@ Open **? → App information** for the version, license and UTC build time. On p
 
 ## Features
 
+If automatic alignment fails, select **Align photos manually**. Pick the same four well-spaced landmarks in both photos, preview the overlap, then compare. The result is marked **Manual**. To compare a series with the same Before, turn on **Reuse ignored areas for the next After photo** before choosing another After. It applies to one selection and cannot carry over to a different Before.
+
 - Automatically align small camera-position, rotation, and perspective differences before comparing photos
 - Highlight detected changes in red
 - Step through every detected region with **Previous change / Next change**, a position count, and automatic zoom/pan
 - Show alignment quality, changed area, and number of changed regions at a glance
 - **After camera guide**: overlay the Before photo on the live camera preview to help reproduce the same shooting position
-- Compare Before / After with a draggable split slider
+- Drag the divider on the photo in **Split view** (arrow keys, Home and End also work)
 - Blink between Before / After at selectable speeds
 - Overlay the two aligned photos to check whether positioning is accurate
 - Pinch to zoom and drag on mobile; zoom buttons and drag navigation on desktop
@@ -64,14 +66,14 @@ The normal comparison features work from the generated single HTML without a ser
 2. Add the **After** photo, or use **Take After with guide** to match the original camera position while shooting.
 3. Press **Compare two photos**.
 4. Start with **View changes** to see detected changes highlighted in red.
-5. If needed, use **Check photo alignment**, **Use a slider**, or **Blink view** to inspect the result from another angle.
+5. If needed, use **Check photo alignment**, **Split view**, or **Blink view** to inspect the result from another angle.
 6. Open **Tune the result** only when the red highlighting is too sensitive or not sensitive enough.
 7. Add **ignored areas** for places that naturally change every time, such as a clock, reflection, monitor, moving leaves, or similar regions.
 8. Zoom and pan for a closer look, then save the current view as PNG if needed.
 
 ### Step through changes
 
-Use **Next change** to focus the first detected region, then **Next change / Previous change** to visit every region from largest to smallest. The counter starts at 0 of N; the buttons stop at either end. This includes regions beyond the first 80 red outlines. **Reset view** returns to the overview and clears the position. Switching between Diff, alignment, slider, Blink, or individual images keeps your position.
+Use **Next change** to focus the first detected region, then **Next change / Previous change** to visit every region from largest to smallest. The counter starts at 0 of N; the buttons stop at either end. This includes regions beyond the first 80 red outlines. **Fit** returns to the overview and clears the position. Switching between Diff, alignment, slider, Blink, or individual images keeps your position.
 
 Navigation changes only zoom and pan within the existing limits. It does not crop the saved PNG or change statistics, masks, or the selected result view. A new comparison, difference-setting update, or image replacement resets the position.
 
@@ -96,7 +98,7 @@ The live camera preview and captured image stay on the device. Camera access is 
 | --- | --- |
 | **View changes** | Highlight detected differences in red |
 | **Check photo alignment** | Overlay the aligned images to check remaining offset |
-| **Use a slider** | Drag a divider to compare Before / After side by side |
+| **Split view** | Drag the vertical divider on the photo to compare Before and After |
 | **Blink view** | Alternate Before / After to make visual changes easier to spot |
 | **Before / After separately** | Inspect either source image without overlays |
 
@@ -127,7 +129,7 @@ The repository includes a workflow that builds the standalone HTML, verifies it,
 3. Push to `main`, or manually run **Deploy standalone app to GitHub Pages** from the Actions tab.
 4. After a successful deployment, the app is available at `https://ttomohisa.github.io/htmlapps-same-spot-diff/`.
 
-Each push to `main` runs the repository checks before deployment. If Pages has not been enabled yet, the workflow still validates the build and reports the one-time setup steps instead of failing the app build.
+Each push to `main` runs the repository checks before deployment. A successful deployment triggers the release workflow for that exact commit. Each new version creates an immutable tag and GitHub Release. If Pages has not been enabled yet, the workflow still validates the build and reports the one-time setup steps instead of failing the app build.
 
 ## Development and build layout
 

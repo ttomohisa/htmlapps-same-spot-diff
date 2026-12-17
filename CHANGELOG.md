@@ -1,7 +1,10 @@
 # Changelog
 
-## 1.0.8
+## 1.1.0
 
+- Drag the divider on the photo; match the display to the original aspect ratio and simplify the result controls.
+- Optionally reuse ignored areas for the next After when Before is unchanged.
+- Preview manual alignment with four matching points after automatic alignment fails.
 - Simplify photo selection on small screens. Move version and build details into Help, with a compact desktop footer.
 
 ## 1.0.7 - 2026-11-13
