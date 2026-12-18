@@ -72,7 +72,7 @@ function fixture({ language = 'en', storage = new Map(), stageWidth = 600, stage
     .replace('__APP_CONFIG_JSON__', fs.readFileSync(path.join(__dirname, '../app.config.json'), 'utf8'))
     .replace('__BUILD_MANIFEST_JSON__', '{}').replace('__EMBEDDED_ASSET_BUNDLE_JSON__', '{}');
   // Test-only access to real closure state/functions; no production test hooks.
-  const hook = `globalThis.api = { state, setSource, removeSource, swapSources, invalidateResult, runComparison, scheduleDiffRefresh, saveResult, renderResult, fitStage, setView, setPhase, resetStageView, applyLanguage, updateStatsUi, updateResultSummary, setZoom,
+  const hook = `globalThis.api = { state, manualPointSetsValid, setSource, removeSource, swapSources, invalidateResult, runComparison, scheduleDiffRefresh, saveResult, renderResult, fitStage, setView, setPhase, resetStageView, applyLanguage, updateStatsUi, updateResultSummary, setZoom,
     pipeline(hooks) { if (hooks.ensureOpenCv) ensureOpenCv = hooks.ensureOpenCv; if (hooks.processingCanvas) processingCanvas = hooks.processingCanvas; if (hooks.alignImages) alignImages = hooks.alignImages; if (hooks.calculateDiff) calculateDiff = hooks.calculateDiff; } };`;
   script = script.replace(/\}\)\(\);\s*$/, `${hook}\n})();`);
   vm.createContext(context); vm.runInContext(script, context, { filename: htmlPath });

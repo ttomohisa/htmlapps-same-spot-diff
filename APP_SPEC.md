@@ -133,7 +133,7 @@ A monotonic source generation token prevents stale image-decode / processing res
 - Focus by changing only the viewport transform. Aim for 24 CSS-pixel padding on each edge, clamped to the existing 1–5 zoom and pan limits. At edges or the minimum zoom, full padding may not be possible.
 - Keep the selected result mode, canvas pixels, saved PNG, statistics, ignored areas, and settings unchanged by navigation. Reset view clears the focused-region position and returns to the overview. Switching result modes preserves the position.
 - Reset the region position whenever a source/result is invalidated, a new comparison is published, or a difference refresh is scheduled.
-- Accepting a supported image of at most 40 MB immediately clears alignment, result/export readiness, ignored areas, and the navigation position before decoding starts. Cancelled pickers, unsupported formats, and oversized files preserve the current valid source/result.
+- Accepting a supported image of at most 40 MB immediately clears alignment, result/export readiness and navigation before decoding starts. Ignored areas also clear unless the user opts in for this After selection and the exact Before remains unchanged. Cancelled pickers, unsupported formats, and oversized files preserve the current valid source/result.
 - Keep the prior decoded source until the replacement decodes successfully; if decoding fails, retain that source, show the error, and require comparison again. Track pending decodes independently for both slots.
 - A newer selection or removal invalidates a slot's previous decode success and failure. Obsolete comparison, difference-refresh, and PNG serialization callbacks cannot overwrite or export newer state.
 - Automated checks execute the inline runtime with synthetic DOM/canvas inputs and controlled async boundaries. They do not substitute for native browser, camera, or OpenCV alignment verification.
@@ -147,9 +147,17 @@ A monotonic source generation token prevents stale image-decode / processing res
 
 Opening modal Help locks background page scrolling. Its existing scrollable body, close controls and focus restoration remain available; closing Help restores normal page scrolling.
 
+## Split view and manual recovery
+
+- Place the keyboard-accessible divider on the result image. Dragging it adjusts the split; dragging elsewhere pans, and a second pointer takes priority for pinch zoom.
+- Size both display axes from the aligned result aspect ratio. The exported PNG retains the processing canvas dimensions; interface labels remain legible independently of the canvas scale.
+- On automatic alignment failure from insufficient matches, unstable registration or small overlap, allow four matching pairs. Reject near-duplicate, nearly collinear, reversed or inconsistent configurations and insufficient warp overlap. Require an explicit overlay preview and apply action. Mark manual results without automated match-confidence metrics. Discard candidates when a source or processing detail changes.
+
 ## Shared mobile footer and Help metadata
 
 - Hide only the informational page footer at the existing 600px mobile-workflow breakpoint; preserve functional actions and navigation.
-- Keep the existing metadata block, IDs and population intact as the final Help scroll-body item, available on desktop and mobile.
+- Use the app name as the sole h1, without a header version badge or second hero title. Keep one sentence above the photo pickers.
+- End Help with expandable App information on desktop and mobile: the app version, MIT license, OpenCV notice, and UTC timestamp from the build manifest. The desktop footer shows the version, license and source repository.
+- On phones, keep both photo and file pickers and the After camera guide, but omit desktop drop instructions.
 - The Japanese local-processing badge uses the English equivalent `Fully local processing`; detailed image privacy statements remain unchanged.
 - Within Help only, retain the header height and let the body shrink into the remaining bounded dialog height, so final metadata stays reachable. Other dialogs keep their existing layout.
