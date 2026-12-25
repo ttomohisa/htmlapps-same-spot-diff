@@ -44,6 +44,9 @@
 
 ## Unreleased
 
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 - Keep the Help header visible and its final metadata reachable by allocating the bounded dialog height to the scrollable body.
 
 - Hide the informational mobile footer and move the existing build metadata to the end of Help, preserving functional actions and privacy wording.
