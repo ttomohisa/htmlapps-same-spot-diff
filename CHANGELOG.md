@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 - 2026-12-25
+
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+- Include the OpenCV license and credits in the standalone HTML.
+
 ## 1.1.0
 
 - Drag the divider on the photo; match the display to the original aspect ratio and simplify the result controls.
@@ -43,9 +49,6 @@
 - Add an English catalog screenshot captured from the app with synthetic comparison images and reference it from the English README. Preserve app behavior and the supplied icon.
 
 ## Unreleased
-
-- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
-- Add a version-only copy action with a manual fallback when clipboard access is denied.
 
 - Keep the Help header visible and its final metadata reachable by allocating the bounded dialog height to the scrollable body.
 

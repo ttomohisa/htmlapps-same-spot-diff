@@ -3,7 +3,7 @@
   "name": "Same Spot Diff",
   "nameJa": "Same Spot Diff",
   "slug": "same-spot-diff",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Align two photos automatically and highlight what changed, entirely in the browser.",
   "descriptionJa": "同じ場所の写真を重ね、違いをブラウザー内で比較します。",
   "defaultLanguage": "auto",
