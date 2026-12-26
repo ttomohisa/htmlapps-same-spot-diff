@@ -286,3 +286,9 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.1.2
 
 Tab reaches the visible file picker once per action. The blink speed selector uses its visible label.
+
+## v1.1.3
+
+Show comparison completion once in the live status area. Keep blink speed and save controls clear during screen rotation. Selecting Blink brings speed and pause into view above the navigation bar.
+
+After building, run `node scripts/verify-ux.cjs` with Playwright installed to check comparison and screen rotation in both languages.

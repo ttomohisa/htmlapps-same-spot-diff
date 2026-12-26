@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3 - 2026-12-26
+
+- Show comparison completion once in the live status area. Keep blink speed and save controls clear during screen rotation. Selecting Blink brings speed and pause into view above the navigation bar.
+
 ## 1.1.2 - 2026-12-26
 
 - Tab reaches the visible file picker once per action. The blink speed selector uses its visible label.
