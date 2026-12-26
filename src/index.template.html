@@ -698,9 +698,9 @@
               <strong data-i18n="addReference">Beforeを追加</strong>
               <span data-i18n="dropHint">または写真をドロップ</span>
             </div>
-            <input class="hidden-input" id="referenceInput" type="file" accept="image/jpeg,image/png,image/webp">
+            <input class="hidden-input" id="referenceInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
           </div>
-          <input class="hidden-input" id="referenceFallback" type="file"><button type="button" class="file-fallback-button" data-target="referenceFallback" data-i18n="fileFallback">ファイルから選択</button>
+          <input class="hidden-input" id="referenceFallback" type="file" hidden><button type="button" class="file-fallback-button" data-target="referenceFallback" data-i18n="fileFallback">ファイルから選択</button>
           <div class="source-meta">
             <div class="source-file" id="referenceFile">—</div>
             <div class="source-detail" id="referenceDetail">—</div>
@@ -717,9 +717,9 @@
               <strong data-i18n="addCompare">Afterを追加</strong>
               <span data-i18n="dropHint">または写真をドロップ</span>
             </div>
-            <input class="hidden-input" id="compareInput" type="file" accept="image/jpeg,image/png,image/webp">
+            <input class="hidden-input" id="compareInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
           </div>
-          <input class="hidden-input" id="compareFallback" type="file"><button type="button" class="file-fallback-button" data-target="compareFallback" data-i18n="fileFallback">ファイルから選択</button>
+          <input class="hidden-input" id="compareFallback" type="file" hidden><button type="button" class="file-fallback-button" data-target="compareFallback" data-i18n="fileFallback">ファイルから選択</button>
           <div class="source-meta">
             <div class="source-file" id="compareFile">—</div>
             <div class="source-detail" id="compareDetail">—</div>
@@ -824,7 +824,7 @@
         </div>
 
         <div class="blink-control" id="blinkControl">
-          <div class="control-hint" data-i18n="blinkSpeed">切り替え速度</div>
+          <label for="blinkSpeedSelect" class="control-hint" data-i18n="blinkSpeed">切り替え速度</label>
           <select class="blink-select" id="blinkSpeedSelect">
             <option value="1000" data-i18n="blinkSpeedSlow">ゆっくり</option>
             <option value="650" selected data-i18n="blinkSpeedNormal">標準</option>

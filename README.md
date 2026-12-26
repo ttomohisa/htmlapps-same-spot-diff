@@ -282,3 +282,7 @@ Run `node --test tests/*.test.cjs` with Node.js 22 or newer; no npm installation
 ## Version and licensing
 
 In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. Review the separate credits and licenses for bundled software or assets.
+
+## v1.1.2
+
+Tab reaches the visible file picker once per action. The blink speed selector uses its visible label.
