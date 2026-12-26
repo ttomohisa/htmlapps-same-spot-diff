@@ -173,3 +173,7 @@ Opening modal Help locks background page scrolling. Its existing scrollable body
 ## v1.1.2 — Interaction requirements
 
 Tab reaches the visible file picker once per action. The blink speed selector uses its visible label.
+
+## v1.1.3 — Interaction requirements
+
+Show comparison completion once in the live status area. Keep blink speed and save controls clear during screen rotation. Selecting Blink brings speed and pause into view above the navigation bar.
