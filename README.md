@@ -18,7 +18,7 @@ GitHub Pages delivers the initial HTML. After it loads, image alignment, differe
 
 ![Same Spot Diff English interface highlighting differences between two synthetic photos of a workshop shelf](assets/screenshot-en.png)
 
-Open **? → App information** for the version, license and UTC build time. On phones, tap **Add Before** or **Add After**. **Choose from files** opens the file picker instead.
+Open **? → About this app** for the version, license and UTC build time. On phones, tap **Add Before** or **Add After**, or use **Choose from files**. Both pickers request JPEG, PNG or WebP images.
 
 ## Features
 
@@ -53,8 +53,8 @@ Just [open the demo](https://ttomohisa.github.io/htmlapps-same-spot-diff/). No i
 
 ### Use the generated single HTML
 
-1. Download or clone this repository.
-2. Open `dist/index.html` in a current browser.
+1. Download an HTML file from the [latest release](https://github.com/ttomohisa/htmlapps-same-spot-diff/releases/latest) or use `same-spot-diff.html` from this repository.
+2. Open the saved HTML file directly in your browser.
 3. Add a Before photo and an After photo.
 4. Press **Compare two photos**.
 
@@ -99,8 +99,8 @@ The live camera preview and captured image stay on the device. Camera access is 
 | **View changes** | Highlight detected differences in red |
 | **Check photo alignment** | Overlay the aligned images to check remaining offset |
 | **Split view** | Drag the vertical divider on the photo to compare Before and After |
-| **Blink view** | Alternate Before / After to make visual changes easier to spot |
-| **Before / After separately** | Inspect either source image without overlays |
+| **Blink view** | Alternate Before and After. Only this view shows **Blink speed** and **Pause** or **Resume** below the image. |
+| **View images separately** | Inspect either source image without overlays |
 
 ### Ignored areas
 
@@ -243,7 +243,7 @@ The generated app is designed so that comparison processing stays local.
 - No analytics or external API is used by the comparison workflow
 - The After camera guide uses `getUserMedia` only after the user explicitly opens it and grants browser permission
 
-The GitHub Pages version naturally requires the initial page request. After the page has loaded, the app does not send the selected photos to a server. For fully offline comparison, open `dist/index.html` locally. Camera-guide availability depends on the browser's secure-context and camera-permission rules.
+GitHub Pages needs a connection to load the page. After that, the app compares photos on your device. For offline use, open the saved HTML file directly in your browser. Camera-guide availability depends on the browser's secure-context and camera-permission rules.
 
 See [SECURITY.md](SECURITY.md) and [VERIFY_OFFLINE.md](VERIFY_OFFLINE.md) for additional details.
 

@@ -25,6 +25,13 @@ async function startSyntheticComparison(page){
 async function smoke(page,results,file){
  await startSyntheticComparison(page);
  assert.equal(await page.locator('#saveButton').isDisabled(),false,file+': comparison must succeed in every standalone variant');
+ assert.ok(await page.locator('#blinkControl').isHidden(), file + ': View changes must hide the whole Blink group');
+ const next = page.locator('#nextRegionButton');
+ assert.ok(await next.isEnabled(), file + ': the synthetic change is navigable');
+ await next.focus();
+ await page.keyboard.press('Tab');
+ assert.ok(await page.locator('#resultAdjustDetails > summary').evaluate(el => el === document.activeElement),
+   file + ': Tab skips Blink speed after the last navigation button');
  await page.locator('#outputFilename').fill('mobile-help-diff');
  const pending=page.waitForEvent('download');await page.locator('#saveButton').click();const download=await pending;assert.equal(download.suggestedFilename(),'mobile-help-diff.png');
  const suffix=file==='dist/index.self-extract.html'?'self-extract':file==='same-spot-diff.html'?'root':'readable';

@@ -23,17 +23,17 @@ A successful session ends with:
 ## 3. Core flow
 
 1. Add a reference image and a comparison image.
-2. Press **Compare**.
+2. Press **Compare two photos**.
 3. Lazy-load the embedded OpenCV runtime.
 4. Detect ORB features, match descriptors, estimate a RANSAC homography, and warp the comparison image into reference coordinates.
 5. Compute a cleaned difference mask and changed regions.
-6. Review the result through two primary modes: View changes and Check alignment. Reference and Aligned remain available as secondary inspection views.
+6. Review the result in **View changes**, **Check photo alignment**, **Split view**, or **Blink view**. The individual images are available under **View images separately**.
 7. Adjust sensitivity or minimum region size; re-run only the difference stage when alignment can be reused.
 8. Edit the output filename and save the visible result as PNG.
 
 ## 4. Functional requirements
 
-- Accept JPEG, PNG, and WebP images supported by the current browser.
+- Accept JPEG, PNG, and WebP images supported by the current browser. Request these formats in both photo and file pickers for Before and After. Validate the selection even if the browser ignores the format filter.
 - Reject files over 40 MB each.
 - Correctly handle portrait smartphone images using browser-decoded orientation.
 - Process at a configurable maximum long edge of 1200, 1800, or 2400 pixels; default 1800.
@@ -43,8 +43,8 @@ A successful session ends with:
 - Exclude invalid warped borders from change statistics.
 - Optionally reduce global brightness differences using histogram equalization; default enabled.
 - Use blur, threshold, morphology, contours, and minimum contour area to suppress noise.
-- Expose View changes and Check alignment as the two primary result modes.
-- Keep Reference and Aligned as secondary inspection views under a clearly labeled details control.
+- Start in View changes. Only Blink view shows the speed and pause/resume controls or includes them in keyboard navigation. Keep them visible above the mobile bar when entering Blink view and rotating the screen.
+- Keep Before and adjusted After as secondary inspection views under a clearly labeled details control.
 - Overlay/alignment view has a directly adjacent blend slider.
 - Changing sensitivity / small-region filter / brightness normalization after a successful alignment reuses the alignment rather than recomputing ORB and homography.
 - Changing either source image or processing resolution invalidates old results.
@@ -112,7 +112,7 @@ A monotonic source generation token prevents stale image-decode / processing res
 - Comparison fails gracefully when there are too few useful feature matches.
 - The result view and directly related controls remain usable at 360 px width.
 - Output filename can be edited and is sanitized before PNG download.
-- Help content matches the actual workflow and limitations.
+- Help explains the workflow and limitations in each language. Use the on-screen names of the comparison button, the four result views, change navigation and manual alignment. Offline instructions refer to the saved HTML file.
 
 
 ## Result inspection refinements
@@ -128,7 +128,7 @@ A monotonic source generation token prevents stale image-decode / processing res
 
 ## Changed-region navigation and source replacement
 
-- Previous change / Next change sit beside the result viewport controls, with a polite live Japanese/English count.
+- Show **前の変化 / 次の変化** or **Previous change / Next change** beside the result viewport controls, with a polite live count. Keep both labels readable at 320 px.
 - Start at 0 of N (no focused region); Next selects the first region. Walk every region in the existing descending contour-area order, including regions beyond the 80 outlined in the Diff canvas. Do not wrap. Disable unavailable directions and both buttons for zero regions or non-result phases.
 - Focus by changing only the viewport transform. Aim for 24 CSS-pixel padding on each edge, clamped to the existing 1–5 zoom and pan limits. At edges or the minimum zoom, full padding may not be possible.
 - Keep the selected result mode, canvas pixels, saved PNG, statistics, ignored areas, and settings unchanged by navigation. Reset view clears the focused-region position and returns to the overview. Switching result modes preserves the position.
@@ -158,8 +158,8 @@ Opening modal Help locks background page scrolling. Its existing scrollable body
 - Hide only the informational page footer at 820px and below; preserve functional actions and navigation.
 - Use the app name as the sole h1, without a header version badge or second hero title. Keep one sentence above the photo pickers.
 - End Help with expandable About this app on desktop and mobile: the app version, MIT license, OpenCV notice, and UTC timestamp from the build manifest. The desktop footer shows the version, license and source repository.
-- On phones, keep both photo and file pickers and the After camera guide, but omit desktop drop instructions.
-- The Japanese local-processing badge uses the English equivalent `Fully local processing`; detailed image privacy statements remain unchanged.
+- On phones, keep both photo and file pickers and the After camera guide, but omit desktop drop instructions. Localize the navigation landmark as `画面下の操作` or `Mobile actions`.
+- The local-processing badge reads `完全ローカル処理` in Japanese and `Fully local processing` in English.
 - Within Help only, retain the header height and let the body shrink into the remaining bounded dialog height, so final metadata stays reachable. Other dialogs keep their existing layout.
 
 ## Offline application information

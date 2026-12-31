@@ -30,6 +30,13 @@ for (const language of ['ja', 'en']) {
   });
 }
 
+test('the mobile navigation landmark follows the language switch', async () => {
+  const f = fixture({ language: 'ja', stageWidth: 390 });
+  assert.equal(f.get('mobileBar').getAttribute('aria-label'), '画面下の操作');
+  await f.get('languageButton').click();
+  assert.equal(f.get('mobileBar').getAttribute('aria-label'), 'Mobile actions');
+});
+
 test('Repeated header switches preserve image results and restore the saved language', async () => {
   const f = fixture({ language: 'ja' }); f.result();
   f.get('outputFilename').value = 'my-comparison';
