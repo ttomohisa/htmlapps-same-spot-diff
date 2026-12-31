@@ -21,6 +21,13 @@ test('accepting replacement clears derived result immediately and gates Compare 
   assert.equal(f.get('compareButton').disabled, false); cannotUseResult(f);
 });
 
+test('both photo and file pickers offer only supported image formats for each source', () => {
+  const { get } = fixture();
+  for (const id of ['referenceInput', 'referenceFallback', 'compareInput', 'compareFallback']) {
+    assert.equal(get(id).getAttribute('accept'), 'image/jpeg,image/png,image/webp', id);
+  }
+});
+
 test('cancelled, unsupported, and oversized selections preserve current source and result', async () => {
   for (const file of [null, { name: 'bad.txt', type: 'text/plain', size: 1 }, { name: 'large.png', type: 'image/png', size: 40 * 1024 * 1024 + 1 }]) {
     const f = fixture(); f.result(); const { result, sources, generation } = f.api.state;

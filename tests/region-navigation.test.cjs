@@ -19,6 +19,17 @@ test('navigation is adjacent to the stage with real buttons and a live localized
   assert.equal(f.get('previousRegionButton').disabled, true); assert.equal(f.get('nextRegionButton').disabled, true);
 });
 
+test('region buttons show their accessible names in both languages', async () => {
+  const f = fixture({ language: 'ja' });
+  for (const [previous, next] of [['前の変化', '次の変化'], ['Previous change', 'Next change']]) {
+    for (const [id, label] of [['previousRegionButton', previous], ['nextRegionButton', next]]) {
+      assert.equal(f.get(id).textContent, label);
+      assert.equal(f.get(id).getAttribute('aria-label'), label);
+    }
+    await f.get('languageButton').click();
+  }
+});
+
 test('zero regions has no navigation and a single region cannot wrap', async () => {
   const f = fixture(); f.result([]);
   assert.equal(position(f), 'No changed regions'); assert.equal(f.get('nextRegionButton').disabled, true);

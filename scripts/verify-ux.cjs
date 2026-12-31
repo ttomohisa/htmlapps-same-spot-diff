@@ -5,7 +5,7 @@ const { pathToFileURL } = require('node:url')
 const path = require('node:path')
 const { chromium, firefox, webkit } = require('playwright')
 const engine = process.argv[2] || 'chromium'
-const sizes = [[320, 680], [360, 800], [375, 810], [390, 844], [430, 932], [1360, 900]]
+const sizes = [[320, 680], [360, 800], [375, 810], [390, 844], [430, 932], [1280, 900], [1360, 900]]
 const entry = path.resolve(__dirname, '..', 'dist', 'index.html')
 
 async function run() {
@@ -58,9 +58,12 @@ async function run() {
           await press(get('#compareButton'))
           const status = get('.phase-line[aria-live="polite"] #phaseTitle')
           const message = language === 'ja-JP' ? '比較が完了しました' : 'Comparison complete'
-          await page.waitForFunction(text => document.querySelector('#phaseTitle').textContent.trim() === text, message)
+          await page.waitForFunction(text => document.querySelector('#phaseTitle').textContent.trim() === text ||
+            document.querySelector('#errorBox.show'), message, { timeout: 40000 })
           assert(await status.isVisible())
           assert.equal((await status.textContent()).trim(), message)
+          const blink = get('#blinkControl')
+          assert(await blink.isHidden(), 'Blink controls are visible immediately after comparison')
           const sizesToCheck = touch ? [[844, 390], [320, 640], [width, height]] : [[width, height]]
           for (const [w, h] of sizesToCheck) {
             await page.setViewportSize({ width: w, height: h })
@@ -73,24 +76,44 @@ async function run() {
           assert.equal(await speed.evaluate(el => el.labels[0].textContent.trim()), language === 'ja-JP' ? '切り替え速度' : 'Blink speed')
           const pause = get('#blinkToggleButton')
           await pause.waitFor({ state: 'visible' })
-          await page.waitForTimeout(180)
-          assert(await pause.evaluate(el => {
-            const r = el.getBoundingClientRect()
-            return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
-          }), 'Pause button is covered')
-          assert(await speed.evaluate(el => {
-            const r = el.getBoundingClientRect()
-            return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
-          }), 'Speed input is covered')
+          const rotations = touch ? [[width, height], [height, width], [width, height]] : [[width, height]]
+          for (const [w, h] of rotations) {
+            await page.setViewportSize({ width: w, height: h })
+            await page.waitForFunction(() => {
+              const controls = document.querySelector('#blinkControl').getBoundingClientRect()
+              const bar = document.querySelector('#mobileBar').getBoundingClientRect()
+              return controls.top >= document.querySelector('.app-header').getBoundingClientRect().bottom &&
+                controls.bottom <= (bar.height ? bar.top : innerHeight)
+            })
+            for (const control of [speed, pause]) {
+              assert(await control.evaluate(el => {
+                const r = el.getBoundingClientRect()
+                return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+              }), `Blink control is covered at ${w}×${h}`)
+            }
+          }
           await speed.selectOption('1000')
           assert.equal(await speed.inputValue(), '1000')
           const oldLabel = await pause.innerText()
           await press(pause)
           assert.notEqual(await pause.innerText(), oldLabel)
+          await press(pause)
+          assert.equal(await pause.innerText(), oldLabel)
           await press(get('button[data-view="diff"]'))
-          await pause.waitFor({ state: 'hidden', timeout: 2500 })
-          await page.waitForTimeout(150)
+          assert(await blink.isHidden(), 'Blink controls are still visible in View changes')
           assert.equal(await get('button[data-view="diff"]').getAttribute('aria-pressed'), 'true')
+          // Identical inputs leave both region buttons disabled.
+          await get('#fitViewButton').focus()
+          await page.keyboard.press('Tab')
+          assert(await get('#resultAdjustDetails > summary').evaluate(el => el === document.activeElement),
+            'Tab should skip the hidden Blink controls')
+          for (const view of ['overlay', 'slider', 'reference', 'aligned']) {
+            if (view === 'reference') await press(get('#sourceViewDetails > summary'))
+            const button = get(`button[data-view="${view}"]`)
+            await press(button)
+            assert.equal(await button.getAttribute('aria-pressed'), 'true')
+            assert(await blink.isHidden(), `Blink controls are visible in ${view}`)
+          }
           assert.deepEqual(issues, [])
           console.log('PASS', engine, width, height, language)
         } finally {

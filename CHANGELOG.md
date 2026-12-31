@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.4 - 2026-12-31
+
+- Show speed and pause/resume controls only in Blink view. Keep them in view after rotating the screen.
+- Label the previous and next change buttons in both languages and localize the mobile navigation name.
+- Match Help to the comparison controls, manual alignment and offline HTML workflow.
+- Offer JPEG, PNG and WebP in both photo and file pickers.
+
 ## 1.1.3 - 2026-12-26
 
 - Show comparison completion once in the live status area. Keep blink speed and save controls clear during screen rotation. Selecting Blink brings speed and pause into view above the navigation bar.
@@ -33,6 +40,8 @@
 
 ## 1.0.6 - 2026-10-27
 
+- Hide the informational mobile footer and move build metadata to the end of Help. Keep the Help header visible while scrolling to the metadata.
+- Use “Fully local processing” for the English badge.
 - Keep the header version badge visible at narrow widths by truncating only the app title.
 - Remove redundant language-switching instructions from Japanese and English Help.
 
@@ -56,21 +65,15 @@
 
 - Add an English catalog screenshot captured from the app with synthetic comparison images and reference it from the English README. Preserve app behavior and the supplied icon.
 
-## Unreleased
+## [1.0.1] - 2026-10-07
 
-- Keep the Help header visible and its final metadata reachable by allocating the bounded dialog height to the scrollable body.
-
-- Hide the informational mobile footer and move the existing build metadata to the end of Help, preserving functional actions and privacy wording.
-- Standardize the exact local-processing badge to “Fully local processing” in English.
-
+### Added
 
 - Add Previous change / Next change controls with a localized position count, all-region traversal, and padded viewport focus. Keep the active view, PNG pixels, statistics, and ignore settings unchanged.
 - Reset region navigation on result changes and Reset view; disable boundary directions instead of wrapping.
 - Clear stale alignment/results and ignored areas immediately when a supported, size-valid replacement starts decoding; gate comparison and export while either slot is pending.
 - Reject obsolete decode successes/errors, comparisons, queued diff refreshes, and PNG callbacks. Cancelled/rejected selections keep the existing result; failed accepted decodes retain the old image for a fresh comparison.
 - Add dependency-free inline-runtime regression tests and release-variant checks.
-
-## [1.0.1] - 2026-10-07
 
 ### Fixed
 

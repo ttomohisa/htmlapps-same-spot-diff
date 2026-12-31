@@ -11,6 +11,10 @@ function cameraFixture() {
   const f = fixture(); f.result();
   const video = f.get('cameraGuideVideo');
   video.readyState = 1; video.videoWidth = 640; video.videoHeight = 480;
+  // The optional native canvas needs a drawable frame for drawImage(video, ...).
+  const frame = f.drawable('camera-frame');
+  frame.width = video.videoWidth; frame.height = video.videoHeight;
+  video.native = frame.native;
   video.play = async () => {};
   return f;
 }
